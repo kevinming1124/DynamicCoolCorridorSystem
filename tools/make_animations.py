@@ -12,6 +12,10 @@ GIFs:
                 fallbacks, replanning and Verification (Routing, Pedestrian)
   misting       hot day 10:00-17:00 with 10 misters, plus the same day with
                 no misters, each with a close-up of one mister zone
+  comparison    identical pedestrian trips with/without misting, accumulated
+                exposure and travel time (also writes CSV, JSON and PNG)
+  route-comparison  shortest-distance vs cooling-aware routes with the same
+                misters in both runs (also writes CSV, JSON and PNG)
 
 Each run records a small snapshot per round through run_simulation's
 on_round hook; no debug files are written.
@@ -424,10 +428,10 @@ def make_misting(out, buildings, greens):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("which", nargs="+", choices=("day", "trips", "misting", "all"))
+    parser.add_argument("which", nargs="+", choices=("day", "trips", "misting", "comparison", "route-comparison", "all"))
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
-    chosen = {"day", "trips", "misting"} if "all" in args.which else set(args.which)
+    chosen = {"day", "trips", "misting", "comparison", "route-comparison"} if "all" in args.which else set(args.which)
     buildings, greens = campus_context()
     if "day" in chosen:
         make_day(args.out, buildings, greens)
@@ -435,6 +439,12 @@ def main(argv=None):
         make_trips(args.out, buildings, greens)
     if "misting" in chosen:
         make_misting(args.out, buildings, greens)
+    if "comparison" in chosen:
+        from tools.compare_misting import make_comparison
+        make_comparison(args.out)
+    if "route-comparison" in chosen:
+        from tools.compare_misting import make_comparison
+        make_comparison(args.out, mode="routes")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+pedestrian_id,origin,destination,change_exposure_degree_min,change_travel_seconds,change_unsafe_seconds,change_distance_m,shared_segments,shortest_only_segments,cooled_only_segments
+1,Salvatori Computer Science Center,Engemann Student Health Center,-18.098215350708983,-12.765247953482344,-336.837919528592,10.12865286512465,4,45,35
+2,Hughes Aircraft Electrical Engineering Center,Engemann Student Health Center,-10.7121131533344,11.23202260735934,-279.6764132358422,43.724831650303145,2,42,35
+3,Olin Hall of Engineering,Engemann Student Health Center,-9.540113250420276,20.68297392196314,-182.09001440249787,42.956163490748395,7,35,32
+4,Ronald Tutor Hall,Engemann Student Health Center,-9.54011325042029,20.682973921962912,-182.09001440249787,42.956163490748054,7,35,32

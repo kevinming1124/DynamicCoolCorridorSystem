@@ -1,0 +1,2 @@
+pedestrian_id,origin,destination,change_exposure_degree_min,change_travel_seconds,change_unsafe_seconds,change_distance_m,shared_segments,shortest_only_segments,cooled_only_segments
+10,Salvatori Computer Science Center,Jill & Frank Fertitta Hall,-0.5450742968865541,3.8092046391673193,-2.842170943040401e-14,5.332886494834156,67,8,7

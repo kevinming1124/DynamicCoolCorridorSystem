@@ -119,6 +119,7 @@ class RoutingModel:
         self.scale = finite_number(config["parameters"]["discomfort_scale_c"], "discomfort_scale_c", positive=True)
         self.maximum_arrival_ratio = finite_number(
             config["parameters"].get("maximum_arrival_ratio", 2.5), "maximum_arrival_ratio", minimum=1.0)
+        self.default_strategy = config.get("routing_strategy", "safe_first")
         self.simulator = simulator
         self.buildings = dict(buildings or {})
         if requests is not None:
@@ -145,7 +146,7 @@ class RoutingModel:
     def from_config(cls, simulator, requests=None, buildings=None, path=DEFAULT_CONFIG):
         return cls(json.loads(Path(path).read_text()), simulator, requests, buildings)
 
-    def _replan(self, simulator, router, walkability, edges_by_id, skip_ids, usage):
+    def _replan(self, simulator, router, walkability, edges_by_id, skip_ids, usage, strategy):
         """Re-check walking pedestrians' remaining routes against current heat.
 
         Each round, a pedestrian assigned by this stage gets its remaining route
@@ -170,7 +171,11 @@ class RoutingModel:
                 prefix_time = (edge.distance_m - agent.position_m) / speed + agent.signal_wait_remaining_sec
                 prefix_safe = edge.properties["unsafe_heat"] == 0.0
             plan = router.plan(start, trip["targets"], speed, trip["preference"], walkability,
-                               force_fallback=not prefix_safe, prefix_time_s=prefix_time)
+                               force_fallback=not prefix_safe, prefix_time_s=prefix_time,
+                               strategy=strategy,
+                               time_limit_s=(trip["time_budget_s"] - agent.total_travel_time_sec
+                                             - agent.total_wait_time_sec
+                                             if strategy == "minimum_exposure" else None))
             if plan is None or not plan.steps:
                 continue
             tail = [start] + [step[1] for step in plan.steps]
@@ -201,6 +206,11 @@ class RoutingModel:
     def predict(self, model_input: ModelInput) -> ModelOutput:
         if not self.config["enabled"]:
             raise RuntimeError("Routing is disabled")
+        strategy = model_input.context.get("routing_strategy", self.default_strategy)
+        if strategy not in ("minimum_exposure", "safe_first", "shortest_distance"):
+            raise ValueError(f"Unknown routing strategy: {strategy}")
+        ratio = finite_number(model_input.context.get("maximum_arrival_ratio", self.maximum_arrival_ratio),
+                              "maximum_arrival_ratio", minimum=1.0)
         graph = model_input.graph
         rates, walkability, blocked = {}, {}, {}
         for edge in graph.edges:
@@ -217,7 +227,7 @@ class RoutingModel:
                 raise ValueError(f"{edge.edge_id}: unsafe_heat must be numeric zero or one")
         CampusRoutingView(graph, walkability, blocked)  # validates unambiguous node pairs
         self._pair_index = {frozenset((e.from_node, e.to_node)): e.edge_id for e in graph.edges}
-        router = PolicyRouter(graph, blocked, self.maximum_arrival_ratio)
+        router = PolicyRouter(graph, blocked, ratio)
         heat_report = (model_input.context or {}).get("stage_diagnostics", {}).get("heat_exposure_model", {})
         unsafe_utci_c = heat_report.get("unsafe_utci_c")
         candidate = PedestrianSimulator(graph)
@@ -241,7 +251,8 @@ class RoutingModel:
                 raise ValueError(f"P{request.pedestrian_id}: routing requests must be assigned before departure")
             start = self.resolve(graph, request.origin)[0]
             targets = self.resolve(graph, request.destination)
-            plan = router.plan(start, targets, request.walking_speed_mps, request.preference, walkability)
+            plan = router.plan(start, targets, request.walking_speed_mps, request.preference, walkability,
+                               strategy=strategy)
             route = None if plan is None else list(plan.steps)
             if route is None:
                 pending.append(request)
@@ -281,12 +292,13 @@ class RoutingModel:
                           "maximum_utci_c": plan.maximum_utci_c,
                           "required_threshold_relaxation_c": relaxation,
                           "fastest_minutes": plan.fastest_time_s / 60,
+                          "time_budget_s": ratio * plan.fastest_time_s,
                           "within_time_bound": plan.within_time_bound,
                           "policy_note": plan.note})
             for edge_id in ids:
                 usage[edge_id] += 1.0
         new_ids = {plan["pedestrian_id"] for plan in plans}
-        replanned = self._replan(candidate, router, walkability, edges_by_id, new_ids, usage)
+        replanned = self._replan(candidate, router, walkability, edges_by_id, new_ids, usage, strategy)
         values = {"walkability": walkability, "blocked": blocked, "planned_pedestrians": usage}
         updated = graph
         for name, mapping in values.items():
@@ -294,9 +306,14 @@ class RoutingModel:
         output = ModelOutput(
             model_name=self.config["model_name"], property_target="edge",
             property_names=OUTPUTS, property_values=values, graph=updated,
-            diagnostics={"algorithm": "safe-first policy: routingc make_cost on safe walkways, "
-                                      "else least-exposure coolest fallback",
-                         "maximum_arrival_ratio": self.maximum_arrival_ratio,
+            diagnostics={"algorithm": ("minimum exposure with exact Pareto-label time-constrained search"
+                                       if strategy == "minimum_exposure" else
+                                       "distance-only Dijkstra (experimental baseline)"
+                                       if strategy == "shortest_distance" else
+                                       "safe-first policy: routingc make_cost on safe walkways, "
+                                       "else least-exposure coolest fallback"),
+                         "routing_strategy": strategy,
+                         "maximum_arrival_ratio": ratio,
                          "heat_source": "pipeline heat_exposure_rate",
                          "walkability_mapping": "1 - min(1, heat_exposure_rate / discomfort_scale_c)",
                          "discomfort_scale_c": self.scale, "routes": plans,
@@ -314,6 +331,7 @@ class RoutingModel:
         for plan in plans:
             self.trips[plan["pedestrian_id"]] = {
                 "targets": plan["destination_nodes"], "preference": plan["preference"],
+                "time_budget_s": plan["time_budget_s"],
                 "walking_speed_mps": candidate.pedestrians[plan["pedestrian_id"]].walking_speed_mps}
         self.replan_history.extend(replanned)
         print(f"Routing (routingc): {len(plans)} new routes -> Pedestrian; {len(pending)} pending"

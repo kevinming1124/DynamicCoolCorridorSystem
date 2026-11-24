@@ -1,0 +1,4617 @@
+{
+  "comparison_mode": "routes",
+  "cooled_strategy": "minimum_exposure",
+  "maximum_travel_ratio": 2.5,
+  "travel_budget_definition": "For minimum_exposure: fixed at assignment as ratio times fastest walking-plus-waiting trip; elapsed walking and waiting reduce the remaining budget.",
+  "cases": [
+    {
+      "key": "shortest",
+      "label": "Shortest distance",
+      "misting_count": 10,
+      "routing_strategy": "shortest_distance"
+    },
+    {
+      "key": "cooled",
+      "label": "Minimum exposure",
+      "misting_count": 10,
+      "routing_strategy": "minimum_exposure"
+    }
+  ],
+  "environment_time_held_fixed": "11:00",
+  "scenario": "hot",
+  "misting_count": 10,
+  "dt_seconds": 20.0,
+  "observed_seconds": 780.0,
+  "exposure_definition": "Integral of heat_exposure_rate over actual walking and signal-wait minutes; outgoing edge used for waits; stops at arrival.",
+  "travel_time_definition": "Walking plus signal waiting, stopped at arrival; partial for unfinished trips.",
+  "conditions": "Simulated weather and cooling. Same trip requests and signal controller in both runs; routing adapts independently. Environment time held fixed.",
+  "routing_note": "Shortest-distance ignores heat and signal waits for selection. The comparison policy is minimum_exposure. Verification checks each declared objective; heat flags remain informational for minimum exposure.",
+  "assigned_routes": {
+    "shortest": {
+      "1": {
+        "pedestrian_id": 1,
+        "origin": "Salvatori Computer Science Center",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000258",
+          "V0082_001",
+          "U000026",
+          "V0081_001",
+          "V0081_002",
+          "U000027",
+          "V0083_001",
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0082_002",
+          "OSM0082_001",
+          "OSM0081_001",
+          "OSM0081_002",
+          "OSM0081_003",
+          "OSM0083_001",
+          "OSM0083_002",
+          "OSM0115_005",
+          "OSM0115_004",
+          "OSM0115_003",
+          "OSM0115_002",
+          "OSM0115_001",
+          "OSM0111_001",
+          "OSM0111_002",
+          "OSM0111_003~1",
+          "OSM0111_003~2",
+          "OSM0111_003~3",
+          "OSM0111_004",
+          "OSM0111_005",
+          "OSM0111_006",
+          "OSM0111_007",
+          "OSM0111_008",
+          "OSM0179_001",
+          "OSM0179_002",
+          "OSM0179_003",
+          "OSM0179_004",
+          "OSM0047_003",
+          "OSM0047_002",
+          "OSM0047_001",
+          "OSM0010_007",
+          "OSM0010_006",
+          "OSM0010_005",
+          "OSM0010_004",
+          "OSM0010_003",
+          "OSM0010_002",
+          "OSM0010_001",
+          "OSM0008_001",
+          "OSM0008_002",
+          "OSM0008_003",
+          "OSM0008_004",
+          "OSM0008_005",
+          "OSM0008_006",
+          "OSM0008_007",
+          "OSM0008_008",
+          "OSM0008_009",
+          "OSM0008_010",
+          "OSM0008_011",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 1051.4498696240048,
+        "weighted_cost_m": 1051.4498696240048,
+        "estimated_walk_minutes": 12.517260352666726,
+        "estimated_walking_exposure_degree_min": 146.18356769057817,
+        "route_policy": "shortest_distance",
+        "estimated_travel_minutes_with_waits": 12.850593686000058,
+        "estimated_exposure_with_waits_degree_min": 150.05356769057815,
+        "maximum_utci_c": 39.25,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 12.637839553442024,
+        "time_budget_s": 1895.6759330163036,
+        "within_time_bound": true,
+        "policy_note": "distance-only experimental baseline; heat safety is audited independently"
+      },
+      "2": {
+        "pedestrian_id": 2,
+        "origin": "Hughes Aircraft Electrical Engineering Center",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000223",
+          "V0185_001",
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0185_002",
+          "OSM0185_001",
+          "OSM0115_005",
+          "OSM0115_004",
+          "OSM0115_003",
+          "OSM0115_002",
+          "OSM0115_001",
+          "OSM0111_001",
+          "OSM0111_002",
+          "OSM0111_003~1",
+          "OSM0111_003~2",
+          "OSM0111_003~3",
+          "OSM0111_004",
+          "OSM0111_005",
+          "OSM0111_006",
+          "OSM0111_007",
+          "OSM0111_008",
+          "OSM0179_001",
+          "OSM0179_002",
+          "OSM0179_003",
+          "OSM0179_004",
+          "OSM0047_003",
+          "OSM0047_002",
+          "OSM0047_001",
+          "OSM0010_007",
+          "OSM0010_006",
+          "OSM0010_005",
+          "OSM0010_004",
+          "OSM0010_003",
+          "OSM0010_002",
+          "OSM0010_001",
+          "OSM0008_001",
+          "OSM0008_002",
+          "OSM0008_003",
+          "OSM0008_004",
+          "OSM0008_005",
+          "OSM0008_006",
+          "OSM0008_007",
+          "OSM0008_008",
+          "OSM0008_009",
+          "OSM0008_010",
+          "OSM0008_011",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 966.5759803730033,
+        "weighted_cost_m": 966.5759803730033,
+        "estimated_walk_minutes": 11.50685690920242,
+        "estimated_walking_exposure_degree_min": 134.15212464507695,
+        "route_policy": "shortest_distance",
+        "estimated_travel_minutes_with_waits": 11.840190242535758,
+        "estimated_exposure_with_waits_degree_min": 138.02212464507696,
+        "maximum_utci_c": 39.25,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 11.840190242535758,
+        "time_budget_s": 1776.0285363803637,
+        "within_time_bound": true,
+        "policy_note": "distance-only experimental baseline; heat safety is audited independently"
+      },
+      "3": {
+        "pedestrian_id": 3,
+        "origin": "Olin Hall of Engineering",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000144",
+          "V0192_001",
+          "U000143",
+          "V0116_002",
+          "V0116_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0192_002",
+          "OSM0192_001",
+          "OSM0116_003",
+          "OSM0116_002",
+          "OSM0116_001",
+          "OSM0111_001",
+          "OSM0111_002",
+          "OSM0111_003~1",
+          "OSM0111_003~2",
+          "OSM0111_003~3",
+          "OSM0111_004",
+          "OSM0111_005",
+          "OSM0111_006",
+          "OSM0111_007",
+          "OSM0111_008",
+          "OSM0179_001",
+          "OSM0179_002",
+          "OSM0179_003",
+          "OSM0179_004",
+          "OSM0047_003",
+          "OSM0047_002",
+          "OSM0047_001",
+          "OSM0010_007",
+          "OSM0010_006",
+          "OSM0010_005",
+          "OSM0010_004",
+          "OSM0010_003",
+          "OSM0010_002",
+          "OSM0010_001",
+          "OSM0008_001",
+          "OSM0008_002",
+          "OSM0008_003",
+          "OSM0008_004",
+          "OSM0008_005",
+          "OSM0008_006",
+          "OSM0008_007",
+          "OSM0008_008",
+          "OSM0008_009",
+          "OSM0008_010",
+          "OSM0008_011",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 832.2671552547171,
+        "weighted_cost_m": 832.2671552547171,
+        "estimated_walk_minutes": 9.907942324460919,
+        "estimated_walking_exposure_degree_min": 118.49889285407588,
+        "route_policy": "shortest_distance",
+        "estimated_travel_minutes_with_waits": 10.241275657794253,
+        "estimated_exposure_with_waits_degree_min": 122.36889285407587,
+        "maximum_utci_c": 39.25,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 10.241275657794253,
+        "time_budget_s": 1536.1913486691378,
+        "within_time_bound": true,
+        "policy_note": "distance-only experimental baseline; heat safety is audited independently"
+      },
+      "4": {
+        "pedestrian_id": 4,
+        "origin": "Ronald Tutor Hall",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0115_005",
+          "OSM0115_004",
+          "OSM0115_003",
+          "OSM0115_002",
+          "OSM0115_001",
+          "OSM0111_001",
+          "OSM0111_002",
+          "OSM0111_003~1",
+          "OSM0111_003~2",
+          "OSM0111_003~3",
+          "OSM0111_004",
+          "OSM0111_005",
+          "OSM0111_006",
+          "OSM0111_007",
+          "OSM0111_008",
+          "OSM0179_001",
+          "OSM0179_002",
+          "OSM0179_003",
+          "OSM0179_004",
+          "OSM0047_003",
+          "OSM0047_002",
+          "OSM0047_001",
+          "OSM0010_007",
+          "OSM0010_006",
+          "OSM0010_005",
+          "OSM0010_004",
+          "OSM0010_003",
+          "OSM0010_002",
+          "OSM0010_001",
+          "OSM0008_001",
+          "OSM0008_002",
+          "OSM0008_003",
+          "OSM0008_004",
+          "OSM0008_005",
+          "OSM0008_006",
+          "OSM0008_007",
+          "OSM0008_008",
+          "OSM0008_009",
+          "OSM0008_010",
+          "OSM0008_011",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 943.1236110509486,
+        "weighted_cost_m": 943.1236110509486,
+        "estimated_walk_minutes": 11.227662036320819,
+        "estimated_walking_exposure_degree_min": 130.86192013190458,
+        "route_policy": "shortest_distance",
+        "estimated_travel_minutes_with_waits": 11.560995369654155,
+        "estimated_exposure_with_waits_degree_min": 134.73192013190456,
+        "maximum_utci_c": 39.25,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 11.560995369654155,
+        "time_budget_s": 1734.149305448123,
+        "within_time_bound": true,
+        "policy_note": "distance-only experimental baseline; heat safety is audited independently"
+      }
+    },
+    "cooled": {
+      "1": {
+        "pedestrian_id": 1,
+        "origin": "Salvatori Computer Science Center",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000258",
+          "V0082_001",
+          "U000026",
+          "V0062_002",
+          "V0062_001",
+          "U000019",
+          "V0064_001",
+          "V0064_002",
+          "V0064_003",
+          "V0064_004",
+          "U000117",
+          "V0191_003",
+          "V0191_002",
+          "V0191_001",
+          "U000116",
+          "V0159_002",
+          "V0159_001",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0082_002",
+          "OSM0082_001",
+          "OSM0062_003",
+          "OSM0062_002",
+          "OSM0062_001",
+          "OSM0064_001",
+          "OSM0064_002",
+          "OSM0064_003",
+          "OSM0064_004",
+          "OSM0064_005",
+          "OSM0191_004",
+          "OSM0191_003",
+          "OSM0191_002",
+          "OSM0191_001",
+          "OSM0159_003",
+          "OSM0159_002",
+          "OSM0159_001",
+          "OSM0158_001",
+          "OSM0158_002",
+          "OSM0158_003",
+          "OSM0158_004",
+          "OSM0158_005",
+          "OSM0158_006",
+          "OSM0158_007",
+          "OSM0158_008",
+          "OSM0158_009",
+          "OSM0158_010",
+          "OSM0158_011",
+          "OSM0158_012",
+          "OSM0158_013",
+          "OSM0158_014",
+          "OSM0158_015",
+          "OSM0029_005",
+          "OSM0029_004",
+          "OSM0029_003",
+          "OSM0029_002",
+          "OSM0029_001",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 1061.57852248913,
+        "weighted_cost_m": 1061.57852248913,
+        "estimated_walk_minutes": 12.637839553442024,
+        "estimated_walking_exposure_degree_min": 131.95535233986917,
+        "route_policy": "minimum_exposure",
+        "estimated_travel_minutes_with_waits": 12.637839553442024,
+        "estimated_exposure_with_waits_degree_min": 131.9553523398692,
+        "maximum_utci_c": 38.31,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 12.637839553442024,
+        "time_budget_s": 1895.6759330163036,
+        "within_time_bound": true,
+        "policy_note": "minimum total exposure within the departure-time travel budget"
+      },
+      "2": {
+        "pedestrian_id": 2,
+        "origin": "Hughes Aircraft Electrical Engineering Center",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000223",
+          "V0065_002",
+          "V0065_001",
+          "U000019",
+          "V0064_001",
+          "V0064_002",
+          "V0064_003",
+          "V0064_004",
+          "U000117",
+          "V0191_003",
+          "V0191_002",
+          "V0191_001",
+          "U000116",
+          "V0159_002",
+          "V0159_001",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0065_003",
+          "OSM0065_002",
+          "OSM0065_001",
+          "OSM0064_001",
+          "OSM0064_002",
+          "OSM0064_003",
+          "OSM0064_004",
+          "OSM0064_005",
+          "OSM0191_004",
+          "OSM0191_003",
+          "OSM0191_002",
+          "OSM0191_001",
+          "OSM0159_003",
+          "OSM0159_002",
+          "OSM0159_001",
+          "OSM0158_001",
+          "OSM0158_002",
+          "OSM0158_003",
+          "OSM0158_004",
+          "OSM0158_005",
+          "OSM0158_006",
+          "OSM0158_007",
+          "OSM0158_008",
+          "OSM0158_009",
+          "OSM0158_010",
+          "OSM0158_011",
+          "OSM0158_012",
+          "OSM0158_013",
+          "OSM0158_014",
+          "OSM0158_015",
+          "OSM0029_005",
+          "OSM0029_004",
+          "OSM0029_003",
+          "OSM0029_002",
+          "OSM0029_001",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 1010.3008120233065,
+        "weighted_cost_m": 1010.3008120233065,
+        "estimated_walk_minutes": 12.027390619325079,
+        "estimated_walking_exposure_degree_min": 127.31001149174254,
+        "route_policy": "minimum_exposure",
+        "estimated_travel_minutes_with_waits": 12.027390619325079,
+        "estimated_exposure_with_waits_degree_min": 127.31001149174254,
+        "maximum_utci_c": 38.31,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 11.840190242535758,
+        "time_budget_s": 1776.0285363803637,
+        "within_time_bound": true,
+        "policy_note": "minimum total exposure within the departure-time travel budget"
+      },
+      "3": {
+        "pedestrian_id": 3,
+        "origin": "Olin Hall of Engineering",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000144",
+          "V0192_001",
+          "U000143",
+          "V0116_002",
+          "V0116_001",
+          "U000040",
+          "V0021_003",
+          "V0021_002",
+          "V0021_001",
+          "U000004",
+          "V0023_001",
+          "V0023_002",
+          "V0023_003",
+          "V0023_004",
+          "V0023_005",
+          "V0023_006",
+          "V0023_007",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0192_002",
+          "OSM0192_001",
+          "OSM0116_003",
+          "OSM0116_002",
+          "OSM0116_001",
+          "OSM0021_004",
+          "OSM0021_003",
+          "OSM0021_002",
+          "OSM0021_001",
+          "OSM0023_001",
+          "OSM0023_002",
+          "OSM0023_003",
+          "OSM0023_004",
+          "OSM0023_005",
+          "OSM0023_006",
+          "OSM0023_007",
+          "OSM0023_008",
+          "OSM0158_001",
+          "OSM0158_002",
+          "OSM0158_003",
+          "OSM0158_004",
+          "OSM0158_005",
+          "OSM0158_006",
+          "OSM0158_007",
+          "OSM0158_008",
+          "OSM0158_009",
+          "OSM0158_010",
+          "OSM0158_011",
+          "OSM0158_012",
+          "OSM0158_013",
+          "OSM0158_014",
+          "OSM0158_015",
+          "OSM0029_005",
+          "OSM0029_004",
+          "OSM0029_003",
+          "OSM0029_002",
+          "OSM0029_001",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 875.2233187454652,
+        "weighted_cost_m": 875.2233187454652,
+        "estimated_walk_minutes": 10.419325223160302,
+        "estimated_walking_exposure_degree_min": 110.93044627032224,
+        "route_policy": "minimum_exposure",
+        "estimated_travel_minutes_with_waits": 10.585991889826971,
+        "estimated_exposure_with_waits_degree_min": 112.82877960365558,
+        "maximum_utci_c": 38.63,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 10.241275657794253,
+        "time_budget_s": 1536.1913486691378,
+        "within_time_bound": true,
+        "policy_note": "minimum total exposure within the departure-time travel budget"
+      },
+      "4": {
+        "pedestrian_id": 4,
+        "origin": "Ronald Tutor Hall",
+        "destination": "Engemann Student Health Center",
+        "preference": 0.0,
+        "nodes": [
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0021_003",
+          "V0021_002",
+          "V0021_001",
+          "U000004",
+          "V0023_001",
+          "V0023_002",
+          "V0023_003",
+          "V0023_004",
+          "V0023_005",
+          "V0023_006",
+          "V0023_007",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "edges": [
+          "OSM0115_005",
+          "OSM0115_004",
+          "OSM0115_003",
+          "OSM0115_002",
+          "OSM0115_001",
+          "OSM0021_004",
+          "OSM0021_003",
+          "OSM0021_002",
+          "OSM0021_001",
+          "OSM0023_001",
+          "OSM0023_002",
+          "OSM0023_003",
+          "OSM0023_004",
+          "OSM0023_005",
+          "OSM0023_006",
+          "OSM0023_007",
+          "OSM0023_008",
+          "OSM0158_001",
+          "OSM0158_002",
+          "OSM0158_003",
+          "OSM0158_004",
+          "OSM0158_005",
+          "OSM0158_006",
+          "OSM0158_007",
+          "OSM0158_008",
+          "OSM0158_009",
+          "OSM0158_010",
+          "OSM0158_011",
+          "OSM0158_012",
+          "OSM0158_013",
+          "OSM0158_014",
+          "OSM0158_015",
+          "OSM0029_005",
+          "OSM0029_004",
+          "OSM0029_003",
+          "OSM0029_002",
+          "OSM0029_001",
+          "OSM0030_001",
+          "OSM0030_002"
+        ],
+        "destination_nodes": [
+          "U000213"
+        ],
+        "distance_m": 986.0797745416969,
+        "weighted_cost_m": 986.0797745416969,
+        "estimated_walk_minutes": 11.739044935020202,
+        "estimated_walking_exposure_degree_min": 123.29347354815094,
+        "route_policy": "minimum_exposure",
+        "estimated_travel_minutes_with_waits": 11.905711601686871,
+        "estimated_exposure_with_waits_degree_min": 125.19180688148428,
+        "maximum_utci_c": 38.63,
+        "required_threshold_relaxation_c": null,
+        "fastest_minutes": 11.560995369654155,
+        "time_budget_s": 1734.149305448123,
+        "within_time_bound": true,
+        "policy_note": "minimum total exposure within the departure-time travel budget"
+      }
+    }
+  },
+  "final_pedestrian_states": {
+    "shortest": [
+      {
+        "pedestrian_id": 1,
+        "origin": "U000258",
+        "destination": "U000213",
+        "route": [
+          "U000258",
+          "V0082_001",
+          "U000026",
+          "V0081_001",
+          "V0081_002",
+          "U000027",
+          "V0083_001",
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 49,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 751.0356211600036,
+        "total_wait_time_sec": 20.0,
+        "total_elapsed_time_sec": 771.0356211600036,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 48,
+        "waiting_signal_ids": [],
+        "policy": "shortest_distance"
+      },
+      {
+        "pedestrian_id": 2,
+        "origin": "U000223",
+        "destination": "U000213",
+        "route": [
+          "U000223",
+          "V0185_001",
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 44,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 690.4114145521455,
+        "total_wait_time_sec": 20.0,
+        "total_elapsed_time_sec": 710.4114145521455,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 43,
+        "waiting_signal_ids": [],
+        "policy": "shortest_distance"
+      },
+      {
+        "pedestrian_id": 3,
+        "origin": "U000144",
+        "destination": "U000213",
+        "route": [
+          "U000144",
+          "V0192_001",
+          "U000143",
+          "V0116_002",
+          "V0116_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 42,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 594.476539467655,
+        "total_wait_time_sec": 20.0,
+        "total_elapsed_time_sec": 614.476539467655,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 41,
+        "waiting_signal_ids": [],
+        "policy": "shortest_distance"
+      },
+      {
+        "pedestrian_id": 4,
+        "origin": "U000098",
+        "destination": "U000213",
+        "route": [
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0111_001",
+          "V0111_002",
+          "OSM0111_003~n1",
+          "OSM0111_003~n2",
+          "V0111_003",
+          "V0111_004",
+          "V0111_005",
+          "V0111_006",
+          "V0111_007",
+          "U000096",
+          "V0179_001",
+          "V0179_002",
+          "V0179_003",
+          "U000104",
+          "V0047_002",
+          "V0047_001",
+          "U000013",
+          "V0010_006",
+          "V0010_005",
+          "V0010_004",
+          "V0010_003",
+          "V0010_002",
+          "V0010_001",
+          "U000001",
+          "V0008_001",
+          "V0008_002",
+          "V0008_003",
+          "V0008_004",
+          "V0008_005",
+          "V0008_006",
+          "V0008_007",
+          "V0008_008",
+          "V0008_009",
+          "V0008_010",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 42,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 673.6597221792492,
+        "total_wait_time_sec": 20.0,
+        "total_elapsed_time_sec": 693.6597221792492,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 41,
+        "waiting_signal_ids": [],
+        "policy": "shortest_distance"
+      }
+    ],
+    "cooled": [
+      {
+        "pedestrian_id": 1,
+        "origin": "U000258",
+        "destination": "U000213",
+        "route": [
+          "U000258",
+          "V0082_001",
+          "U000026",
+          "V0062_002",
+          "V0062_001",
+          "U000019",
+          "V0064_001",
+          "V0064_002",
+          "V0064_003",
+          "V0064_004",
+          "U000117",
+          "V0191_003",
+          "V0191_002",
+          "V0191_001",
+          "U000116",
+          "V0159_002",
+          "V0159_001",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 39,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 758.2703732065213,
+        "total_wait_time_sec": 0.0,
+        "total_elapsed_time_sec": 758.2703732065213,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 38,
+        "waiting_signal_ids": [],
+        "policy": "minimum_exposure"
+      },
+      {
+        "pedestrian_id": 2,
+        "origin": "U000223",
+        "destination": "U000213",
+        "route": [
+          "U000223",
+          "V0065_002",
+          "V0065_001",
+          "U000019",
+          "V0064_001",
+          "V0064_002",
+          "V0064_003",
+          "V0064_004",
+          "U000117",
+          "V0191_003",
+          "V0191_002",
+          "V0191_001",
+          "U000116",
+          "V0159_002",
+          "V0159_001",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 37,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 721.6434371595049,
+        "total_wait_time_sec": 0.0,
+        "total_elapsed_time_sec": 721.6434371595049,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 36,
+        "waiting_signal_ids": [],
+        "policy": "minimum_exposure"
+      },
+      {
+        "pedestrian_id": 3,
+        "origin": "U000144",
+        "destination": "U000213",
+        "route": [
+          "U000144",
+          "V0192_001",
+          "U000143",
+          "V0116_002",
+          "V0116_001",
+          "U000040",
+          "V0021_003",
+          "V0021_002",
+          "V0021_001",
+          "U000004",
+          "V0023_001",
+          "V0023_002",
+          "V0023_003",
+          "V0023_004",
+          "V0023_005",
+          "V0023_006",
+          "V0023_007",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 39,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 625.1595133896182,
+        "total_wait_time_sec": 10.0,
+        "total_elapsed_time_sec": 635.1595133896182,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 38,
+        "waiting_signal_ids": [],
+        "policy": "minimum_exposure"
+      },
+      {
+        "pedestrian_id": 4,
+        "origin": "U000098",
+        "destination": "U000213",
+        "route": [
+          "U000098",
+          "V0115_004",
+          "V0115_003",
+          "V0115_002",
+          "V0115_001",
+          "U000040",
+          "V0021_003",
+          "V0021_002",
+          "V0021_001",
+          "U000004",
+          "V0023_001",
+          "V0023_002",
+          "V0023_003",
+          "V0023_004",
+          "V0023_005",
+          "V0023_006",
+          "V0023_007",
+          "U000072",
+          "V0158_001",
+          "V0158_002",
+          "V0158_003",
+          "V0158_004",
+          "V0158_005",
+          "V0158_006",
+          "V0158_007",
+          "V0158_008",
+          "V0158_009",
+          "V0158_010",
+          "V0158_011",
+          "V0158_012",
+          "V0158_013",
+          "V0158_014",
+          "U000085",
+          "V0029_004",
+          "V0029_003",
+          "V0029_002",
+          "V0029_001",
+          "U000005",
+          "V0030_001",
+          "U000213"
+        ],
+        "current_edge_index": 39,
+        "position_m": 0.0,
+        "walking_speed_mps": 1.4,
+        "state": "arrived",
+        "total_travel_time_sec": 704.3426961012121,
+        "total_wait_time_sec": 10.0,
+        "total_elapsed_time_sec": 714.3426961012121,
+        "signal_wait_remaining_sec": 0.0,
+        "signal_wait_edge_index": 38,
+        "waiting_signal_ids": [],
+        "policy": "minimum_exposure"
+      }
+    ]
+  },
+  "audit_status_over_observation": {
+    "shortest": "PASS",
+    "cooled": "PASS"
+  },
+  "trips": [
+    {
+      "pedestrian_id": 1,
+      "origin": "Salvatori Computer Science Center",
+      "destination": "Engemann Student Health Center",
+      "preference": 0.0,
+      "walking_speed_mps": 1.4
+    },
+    {
+      "pedestrian_id": 2,
+      "origin": "Hughes Aircraft Electrical Engineering Center",
+      "destination": "Engemann Student Health Center",
+      "preference": 0.0,
+      "walking_speed_mps": 1.4
+    },
+    {
+      "pedestrian_id": 3,
+      "origin": "Olin Hall of Engineering",
+      "destination": "Engemann Student Health Center",
+      "preference": 0.0,
+      "walking_speed_mps": 1.4
+    },
+    {
+      "pedestrian_id": 4,
+      "origin": "Ronald Tutor Hall",
+      "destination": "Engemann Student Health Center",
+      "preference": 0.0,
+      "walking_speed_mps": 1.4
+    }
+  ],
+  "results": [
+    {
+      "pedestrian_id": 1,
+      "origin": "Salvatori Computer Science Center",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 150.05356769057812,
+      "shortest_unsafe_seconds": 349.0130513545577,
+      "shortest_travel_seconds": 771.0356211600036,
+      "shortest_walking_seconds": 751.0356211600036,
+      "shortest_waiting_seconds": 20.0,
+      "shortest_distance_m": 1051.449869624005,
+      "shortest_state": "arrived",
+      "cooled_exposure_degree_min": 131.95535233986914,
+      "cooled_unsafe_seconds": 12.175131825965694,
+      "cooled_travel_seconds": 758.2703732065213,
+      "cooled_walking_seconds": 758.2703732065213,
+      "cooled_waiting_seconds": 0.0,
+      "cooled_distance_m": 1061.5785224891297,
+      "cooled_state": "arrived",
+      "both_arrived": true,
+      "exposure_saved_degree_min": 18.098215350708983,
+      "travel_time_change_seconds": -12.765247953482344,
+      "same_initial_route": false,
+      "same_final_route": false
+    },
+    {
+      "pedestrian_id": 2,
+      "origin": "Hughes Aircraft Electrical Engineering Center",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 138.02212464507693,
+      "shortest_unsafe_seconds": 291.8515450618079,
+      "shortest_travel_seconds": 710.4114145521455,
+      "shortest_walking_seconds": 690.4114145521455,
+      "shortest_waiting_seconds": 20.0,
+      "shortest_distance_m": 966.5759803730036,
+      "shortest_state": "arrived",
+      "cooled_exposure_degree_min": 127.31001149174253,
+      "cooled_unsafe_seconds": 12.175131825965696,
+      "cooled_travel_seconds": 721.6434371595049,
+      "cooled_walking_seconds": 721.6434371595049,
+      "cooled_waiting_seconds": 0.0,
+      "cooled_distance_m": 1010.3008120233068,
+      "cooled_state": "arrived",
+      "both_arrived": true,
+      "exposure_saved_degree_min": 10.7121131533344,
+      "travel_time_change_seconds": 11.23202260735934,
+      "same_initial_route": false,
+      "same_final_route": false
+    },
+    {
+      "pedestrian_id": 3,
+      "origin": "Olin Hall of Engineering",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 122.36889285407587,
+      "shortest_unsafe_seconds": 286.7386839289481,
+      "shortest_travel_seconds": 614.476539467655,
+      "shortest_walking_seconds": 594.476539467655,
+      "shortest_waiting_seconds": 20.0,
+      "shortest_distance_m": 832.267155254717,
+      "shortest_state": "arrived",
+      "cooled_exposure_degree_min": 112.82877960365559,
+      "cooled_unsafe_seconds": 104.64866952645022,
+      "cooled_travel_seconds": 635.1595133896182,
+      "cooled_walking_seconds": 625.1595133896182,
+      "cooled_waiting_seconds": 10.0,
+      "cooled_distance_m": 875.2233187454653,
+      "cooled_state": "arrived",
+      "both_arrived": true,
+      "exposure_saved_degree_min": 9.540113250420276,
+      "travel_time_change_seconds": 20.68297392196314,
+      "same_initial_route": false,
+      "same_final_route": false
+    },
+    {
+      "pedestrian_id": 4,
+      "origin": "Ronald Tutor Hall",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 134.7319201319046,
+      "shortest_unsafe_seconds": 286.7386839289481,
+      "shortest_travel_seconds": 693.6597221792492,
+      "shortest_walking_seconds": 673.6597221792492,
+      "shortest_waiting_seconds": 20.0,
+      "shortest_distance_m": 943.1236110509489,
+      "shortest_state": "arrived",
+      "cooled_exposure_degree_min": 125.1918068814843,
+      "cooled_unsafe_seconds": 104.64866952645022,
+      "cooled_travel_seconds": 714.3426961012121,
+      "cooled_walking_seconds": 704.3426961012121,
+      "cooled_waiting_seconds": 10.0,
+      "cooled_distance_m": 986.0797745416969,
+      "cooled_state": "arrived",
+      "both_arrived": true,
+      "exposure_saved_degree_min": 9.54011325042029,
+      "travel_time_change_seconds": 20.682973921962912,
+      "same_initial_route": false,
+      "same_final_route": false
+    }
+  ],
+  "series": [
+    {
+      "elapsed_seconds": 20.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 3.9069523115964158,
+          "unsafe_seconds": 10.847768353745781,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 3.81426481034513,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 3.896666666666666,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 3.307514070821851,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 3.303093206571234,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 3.8714056066712526,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 3.896666666666666,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 3.307514070821851,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 20.0,
+          "walking_seconds": 20.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 28.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 40.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 7.906952311596416,
+          "unsafe_seconds": 30.84776835374578,
+          "travel_seconds": 40.0,
+          "walking_seconds": 40.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 56.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 7.139103188511534,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 40.0,
+          "walking_seconds": 40.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 56.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 7.756513725899881,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 40.0,
+          "walking_seconds": 30.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 42.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 6.640847404155184,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 40.0,
+          "walking_seconds": 40.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 56.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 6.1897598732379,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 40.0,
+          "walking_seconds": 40.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 56.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 7.7600684797965895,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 40.0,
+          "walking_seconds": 40.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 56.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 7.69957217639039,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 40.0,
+          "walking_seconds": 30.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 42.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 6.640847404155184,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 40.0,
+          "walking_seconds": 40.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 56.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 60.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 11.906952311596417,
+          "unsafe_seconds": 50.84776835374578,
+          "travel_seconds": 60.0,
+          "walking_seconds": 60.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 84.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 10.472436521844868,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 60.0,
+          "walking_seconds": 60.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 84.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 11.286620139466931,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 60.0,
+          "walking_seconds": 50.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 70.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 9.974180737488517,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 60.0,
+          "walking_seconds": 60.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 84.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 9.165927954762799,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 60.0,
+          "walking_seconds": 60.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 84.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 11.656735146463255,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 60.0,
+          "walking_seconds": 60.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 84.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 11.6660597039288,
+          "unsafe_seconds": 16.703691233286307,
+          "travel_seconds": 60.0,
+          "walking_seconds": 50.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 70.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 9.974180737488517,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 60.0,
+          "walking_seconds": 60.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 84.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 80.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 15.745002523111866,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 80.0,
+          "walking_seconds": 80.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 112.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 13.805769855178202,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 80.0,
+          "walking_seconds": 80.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 112.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 14.800041335929821,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 80.0,
+          "walking_seconds": 70.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 98.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 13.307514070821851,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 80.0,
+          "walking_seconds": 80.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 112.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 13.062594621429465,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 80.00000000000001,
+          "walking_seconds": 80.00000000000001,
+          "waiting_seconds": 0.0,
+          "distance_m": 112.00000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 15.553401813129922,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 80.0,
+          "walking_seconds": 80.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 112.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 15.6660597039288,
+          "unsafe_seconds": 36.70369123328631,
+          "travel_seconds": 80.0,
+          "walking_seconds": 70.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 98.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 13.307514070821851,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 80.0,
+          "walking_seconds": 80.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 112.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 100.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 19.066511799369696,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 100.0,
+          "walking_seconds": 100.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 140.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 17.139103188511534,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 100.0,
+          "walking_seconds": 100.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 140.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 18.696708002596488,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 100.0,
+          "walking_seconds": 90.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 125.99999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 16.640847404155185,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 100.0,
+          "walking_seconds": 100.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 140.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 16.95926128809613,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 100.00000000000001,
+          "walking_seconds": 100.00000000000001,
+          "waiting_seconds": 0.0,
+          "distance_m": 140.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 18.953696002443564,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 100.0,
+          "walking_seconds": 100.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 140.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 19.666059703928802,
+          "unsafe_seconds": 56.70369123328631,
+          "travel_seconds": 100.0,
+          "walking_seconds": 90.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 125.99999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 16.640847404155185,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 100.0,
+          "walking_seconds": 100.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 140.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 120.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 22.39984513270303,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 120.0,
+          "walking_seconds": 120.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 168.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 20.45741062155629,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 120.0,
+          "walking_seconds": 120.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 168.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 22.593374669263152,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 120.0,
+          "walking_seconds": 110.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 154.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 20.278684238753016,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 120.0,
+          "walking_seconds": 110.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 154.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 20.855927954762798,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 120.00000000000001,
+          "walking_seconds": 120.00000000000001,
+          "waiting_seconds": 0.0,
+          "distance_m": 168.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 22.27036266911023,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 120.0,
+          "walking_seconds": 120.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 168.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 23.666059703928802,
+          "unsafe_seconds": 76.7036912332863,
+          "travel_seconds": 120.0,
+          "walking_seconds": 110.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 154.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 20.217658602801496,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 120.0,
+          "walking_seconds": 110.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 154.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 140.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 25.733178466036364,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 140.0,
+          "walking_seconds": 140.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 196.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 24.201767354606122,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 140.0,
+          "walking_seconds": 130.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 182.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 26.490041335929817,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 140.0,
+          "walking_seconds": 130.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 182.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 23.72751733212367,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 140.0,
+          "walking_seconds": 130.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 182.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 24.158403289439924,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 140.00000000000003,
+          "walking_seconds": 140.00000000000003,
+          "waiting_seconds": 0.0,
+          "distance_m": 196.00000000000003,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 25.587029335776897,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 140.0,
+          "walking_seconds": 140.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 196.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 27.499606616843142,
+          "unsafe_seconds": 80.33125643797557,
+          "travel_seconds": 140.0,
+          "walking_seconds": 130.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 182.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 24.192450439438698,
+          "unsafe_seconds": 17.52050852169227,
+          "travel_seconds": 140.0,
+          "walking_seconds": 130.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 182.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 160.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 29.066511799369696,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 160.0,
+          "walking_seconds": 160.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 224.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 27.348628297969395,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 160.0,
+          "walking_seconds": 150.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 210.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 30.386708002596485,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 160.0,
+          "walking_seconds": 150.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 210.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 27.322211848782953,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 160.0,
+          "walking_seconds": 150.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 210.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 27.47506995610659,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 160.00000000000003,
+          "walking_seconds": 160.00000000000003,
+          "waiting_seconds": 0.0,
+          "distance_m": 224.00000000000003,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 28.938612926741744,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 160.0,
+          "walking_seconds": 160.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 224.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 31.296273283509812,
+          "unsafe_seconds": 80.33125643797557,
+          "travel_seconds": 160.0,
+          "walking_seconds": 150.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 210.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 28.192450439438698,
+          "unsafe_seconds": 37.52050852169227,
+          "travel_seconds": 160.0,
+          "walking_seconds": 150.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 210.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 180.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 32.38814833432303,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 180.0,
+          "walking_seconds": 180.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 251.99999999999997,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 31.24529496463606,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 180.0,
+          "walking_seconds": 170.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 237.99999999999997,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 34.283374669263154,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 180.0,
+          "walking_seconds": 170.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 237.99999999999997,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 31.218878515449617,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 180.0,
+          "walking_seconds": 170.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 237.99999999999997,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 30.791736622773257,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 180.00000000000006,
+          "walking_seconds": 180.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 252.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 32.781946260075074,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 180.0,
+          "walking_seconds": 180.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 251.99999999999997,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 35.22028829781861,
+          "unsafe_seconds": 89.76806950049757,
+          "travel_seconds": 180.0,
+          "walking_seconds": 170.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 237.99999999999997,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 32.1924504394387,
+          "unsafe_seconds": 57.52050852169227,
+          "travel_seconds": 180.0,
+          "walking_seconds": 170.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 237.99999999999997,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 200.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 36.111594146009615,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 200.0,
+          "walking_seconds": 190.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 266.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 35.14196163130272,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 200.0,
+          "walking_seconds": 190.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 266.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 38.17476427929657,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 200.0,
+          "walking_seconds": 190.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 266.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 35.11554518211628,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 200.0,
+          "walking_seconds": 190.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 266.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 34.232144231166664,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 200.00000000000006,
+          "walking_seconds": 200.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 280.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 36.70654629269465,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 200.0,
+          "walking_seconds": 200.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 280.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 38.74552807406767,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 200.00000000000003,
+          "walking_seconds": 190.00000000000003,
+          "waiting_seconds": 10.0,
+          "distance_m": 266.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 36.1924504394387,
+          "unsafe_seconds": 77.52050852169226,
+          "travel_seconds": 200.0,
+          "walking_seconds": 190.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 266.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 220.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 39.299329187965334,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 220.00000000000003,
+          "walking_seconds": 210.00000000000003,
+          "waiting_seconds": 10.0,
+          "distance_m": 294.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 39.03862829796938,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 220.0,
+          "walking_seconds": 210.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 294.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 42.071430945963236,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 220.0,
+          "walking_seconds": 210.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 294.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 39.01221184878295,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 220.0,
+          "walking_seconds": 210.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 294.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 38.0754775645,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 220.00000000000006,
+          "walking_seconds": 220.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 308.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 40.65321295936131,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 220.0,
+          "walking_seconds": 220.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 308.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 42.07886140740101,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 220.00000000000003,
+          "walking_seconds": 210.00000000000003,
+          "waiting_seconds": 10.0,
+          "distance_m": 294.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 40.01769304325425,
+          "unsafe_seconds": 80.33125643797555,
+          "travel_seconds": 220.0,
+          "walking_seconds": 210.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 294.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 240.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 43.155121756039556,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 240.00000000000006,
+          "walking_seconds": 230.00000000000006,
+          "waiting_seconds": 10.0,
+          "distance_m": 322.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 42.93529496463605,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 240.0,
+          "walking_seconds": 230.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 322.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 45.968097612629904,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 240.0,
+          "walking_seconds": 230.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 322.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 42.908878515449615,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 240.0,
+          "walking_seconds": 230.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 322.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 42.01750509420998,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 240.00000000000006,
+          "walking_seconds": 240.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 336.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 44.59987962602798,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 240.0,
+          "walking_seconds": 240.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 336.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 45.41219474073434,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 240.00000000000003,
+          "walking_seconds": 230.00000000000003,
+          "waiting_seconds": 10.0,
+          "distance_m": 322.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 43.81435970992091,
+          "unsafe_seconds": 80.33125643797555,
+          "travel_seconds": 240.0,
+          "walking_seconds": 230.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 322.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 260.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 47.051788422706224,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 260.00000000000006,
+          "walking_seconds": 250.00000000000006,
+          "waiting_seconds": 10.0,
+          "distance_m": 350.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 46.83196163130272,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 260.0,
+          "walking_seconds": 250.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 350.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 49.86139800485612,
+          "unsafe_seconds": 4.2209739970405895,
+          "travel_seconds": 260.0,
+          "walking_seconds": 250.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 350.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 46.805545182116276,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 260.0,
+          "walking_seconds": 250.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 350.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 45.964171760876646,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 260.00000000000006,
+          "walking_seconds": 260.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 364.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 48.50512641845877,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 260.0,
+          "walking_seconds": 260.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 364.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 48.74552807406768,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 260.0,
+          "walking_seconds": 250.00000000000003,
+          "waiting_seconds": 10.0,
+          "distance_m": 350.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 47.755255614856765,
+          "unsafe_seconds": 90.58488678890353,
+          "travel_seconds": 260.0,
+          "walking_seconds": 250.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 350.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 280.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 50.94845508937289,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 280.0,
+          "walking_seconds": 270.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 378.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 50.728399909876714,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 280.0,
+          "walking_seconds": 270.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 378.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 53.86139800485612,
+          "unsafe_seconds": 24.220973997040588,
+          "travel_seconds": 280.0,
+          "walking_seconds": 270.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 378.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 50.6969347921497,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 280.0,
+          "walking_seconds": 270.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 378.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 49.91083842754331,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 280.00000000000006,
+          "walking_seconds": 280.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 392.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 52.13044582318456,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 280.0,
+          "walking_seconds": 280.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 392.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 52.13382122236888,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 280.0,
+          "walking_seconds": 270.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 378.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 51.24469156663069,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 280.0,
+          "walking_seconds": 270.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 378.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 300.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 54.84512175603956,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 300.0,
+          "walking_seconds": 290.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 406.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 54.6200179080028,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 300.0,
+          "walking_seconds": 290.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 406.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 57.86139800485612,
+          "unsafe_seconds": 44.22097399704059,
+          "travel_seconds": 300.0,
+          "walking_seconds": 290.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 406.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 54.593601458816366,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 300.0,
+          "walking_seconds": 290.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 406.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 53.798657722883696,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 300.00000000000006,
+          "walking_seconds": 300.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 420.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 55.47943933384018,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 300.0,
+          "walking_seconds": 300.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 420.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 55.62851124422854,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 300.0,
+          "walking_seconds": 290.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 406.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 54.57802489996403,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 300.0,
+          "walking_seconds": 290.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 406.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 320.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 58.74178842270623,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 320.0,
+          "walking_seconds": 310.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 434.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 58.51668457466947,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 320.0,
+          "walking_seconds": 310.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 434.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 61.84331315650672,
+          "unsafe_seconds": 60.72068076812348,
+          "travel_seconds": 320.0,
+          "walking_seconds": 310.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 434.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 58.490268125483034,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 320.0,
+          "walking_seconds": 310.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 434.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 57.353624174130694,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 320.00000000000006,
+          "walking_seconds": 320.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 448.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 58.81277266717352,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 320.0,
+          "walking_seconds": 320.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 448.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 59.17184457756188,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 320.0,
+          "walking_seconds": 310.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 434.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 57.91135823329736,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 320.0,
+          "walking_seconds": 310.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 434.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 340.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 62.6384550893729,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 340.0,
+          "walking_seconds": 330.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 461.99999999999994,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 62.41335124133614,
+          "unsafe_seconds": 5.112861132859797,
+          "travel_seconds": 340.0,
+          "walking_seconds": 330.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 461.99999999999994,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 65.71659706395366,
+          "unsafe_seconds": 60.72068076812348,
+          "travel_seconds": 340.0,
+          "walking_seconds": 321.2314652926006,
+          "waiting_seconds": 18.768534707399375,
+          "distance_m": 449.7240514096408,
+          "state": "waiting"
+        },
+        "4": {
+          "exposure_degree_min": 62.38778874036603,
+          "unsafe_seconds": 5.037791285446559,
+          "travel_seconds": 340.0,
+          "walking_seconds": 330.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 461.99999999999994,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 60.68695750746403,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 340.00000000000006,
+          "walking_seconds": 340.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 476.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 62.146106000506855,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 340.0,
+          "walking_seconds": 340.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 475.99999999999994,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 62.715177910895214,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 340.0,
+          "walking_seconds": 330.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 461.99999999999994,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 61.2446915666307,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 340.0,
+          "walking_seconds": 330.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 461.99999999999994,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 360.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 66.52984469940633,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 360.0,
+          "walking_seconds": 350.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 489.99999999999994,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 66.32765477895916,
+          "unsafe_seconds": 13.398960045410208,
+          "travel_seconds": 360.0,
+          "walking_seconds": 350.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 489.99999999999994,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 69.59890005059174,
+          "unsafe_seconds": 64.43207632095768,
+          "travel_seconds": 359.99999999999994,
+          "walking_seconds": 339.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 475.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 66.38778874036603,
+          "unsafe_seconds": 25.03779128544656,
+          "travel_seconds": 360.0,
+          "walking_seconds": 350.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 489.99999999999994,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 64.02029084079736,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 360.00000000000006,
+          "walking_seconds": 360.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 504.00000000000006,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 65.52073727825562,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 360.0,
+          "walking_seconds": 360.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 503.99999999999994,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 66.3142233568,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 360.0,
+          "walking_seconds": 350.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 489.99999999999994,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 64.63298471493191,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 360.0,
+          "walking_seconds": 350.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 489.99999999999994,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 380.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 70.42651136607299,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 380.0,
+          "walking_seconds": 370.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 518.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 70.32765477895916,
+          "unsafe_seconds": 33.398960045410206,
+          "travel_seconds": 380.0,
+          "walking_seconds": 370.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 518.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 73.65223338392508,
+          "unsafe_seconds": 84.43207632095768,
+          "travel_seconds": 379.99999999999994,
+          "walking_seconds": 359.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 503.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 70.38778874036603,
+          "unsafe_seconds": 45.03779128544656,
+          "travel_seconds": 380.0,
+          "walking_seconds": 370.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 518.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 67.35362417413069,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 380.00000000000006,
+          "walking_seconds": 380.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 532.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 68.9610079710839,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 380.00000000000006,
+          "walking_seconds": 380.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 532.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 70.07089002346666,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 380.0,
+          "walking_seconds": 370.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 518.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 68.13625131831982,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 380.0,
+          "walking_seconds": 370.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 518.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 400.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 74.32317803273965,
+          "unsafe_seconds": 62.274367425609626,
+          "travel_seconds": 400.0,
+          "walking_seconds": 390.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 546.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 74.32765477895916,
+          "unsafe_seconds": 53.398960045410206,
+          "travel_seconds": 400.0,
+          "walking_seconds": 390.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 546.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 77.51512713530072,
+          "unsafe_seconds": 86.29497327736863,
+          "travel_seconds": 399.99999999999994,
+          "walking_seconds": 379.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 531.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 74.36548366935986,
+          "unsafe_seconds": 60.720680768123486,
+          "travel_seconds": 400.0,
+          "walking_seconds": 390.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 546.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 70.7419173224319,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 400.00000000000006,
+          "walking_seconds": 400.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 560.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 72.50434130441724,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 400.00000000000006,
+          "walking_seconds": 400.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 560.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 73.82755669013332,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 400.0,
+          "walking_seconds": 390.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 546.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 71.67958465165316,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 400.0,
+          "walking_seconds": 390.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 546.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 420.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 78.23425650288874,
+          "unsafe_seconds": 69.9362597303018,
+          "travel_seconds": 420.0,
+          "walking_seconds": 410.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 574.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 78.28856678521295,
+          "unsafe_seconds": 65.83354190098328,
+          "travel_seconds": 420.0,
+          "walking_seconds": 410.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 574.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 81.45194615051552,
+          "unsafe_seconds": 92.26214446129305,
+          "travel_seconds": 419.99999999999994,
+          "walking_seconds": 399.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 559.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 78.23658939737105,
+          "unsafe_seconds": 60.720680768123486,
+          "travel_seconds": 420.0,
+          "walking_seconds": 400.41464800419465,
+          "waiting_seconds": 19.58535199580534,
+          "distance_m": 560.5805072058724,
+          "state": "waiting"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 74.20394331621408,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 420.00000000000006,
+          "walking_seconds": 420.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 588.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 76.04767463775057,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 420.00000000000006,
+          "walking_seconds": 420.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 588.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 77.56463593841474,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 420.0,
+          "walking_seconds": 410.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 574.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 75.2229179849865,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 420.0,
+          "walking_seconds": 410.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 574.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 440.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 82.23425650288874,
+          "unsafe_seconds": 89.9362597303018,
+          "travel_seconds": 440.0,
+          "walking_seconds": 430.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 602.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 82.15101035955186,
+          "unsafe_seconds": 65.83354190098328,
+          "travel_seconds": 440.0,
+          "walking_seconds": 420.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 588.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 85.65984245085319,
+          "unsafe_seconds": 112.26214446129305,
+          "travel_seconds": 439.99999999999994,
+          "walking_seconds": 419.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 587.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 82.1274689655374,
+          "unsafe_seconds": 65.24889360936365,
+          "travel_seconds": 440.0,
+          "walking_seconds": 420.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 588.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 77.74727664954742,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 440.00000000000006,
+          "walking_seconds": 440.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 616.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 79.59100797108391,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 440.00000000000006,
+          "walking_seconds": 440.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 616.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 81.3213026050814,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 440.0,
+          "walking_seconds": 430.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 602.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 78.83067614863428,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 440.0,
+          "walking_seconds": 430.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 602.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 460.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 86.23425650288874,
+          "unsafe_seconds": 109.9362597303018,
+          "travel_seconds": 460.0,
+          "walking_seconds": 450.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 630.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 86.0759971578028,
+          "unsafe_seconds": 73.6100623693273,
+          "travel_seconds": 460.0,
+          "walking_seconds": 440.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 616.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 89.86507746795428,
+          "unsafe_seconds": 132.26214446129305,
+          "travel_seconds": 459.99999999999994,
+          "walking_seconds": 439.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 615.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 86.18080229887073,
+          "unsafe_seconds": 85.24889360936365,
+          "travel_seconds": 460.0,
+          "walking_seconds": 440.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 616.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 81.29060998288075,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 460.00000000000006,
+          "walking_seconds": 460.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 644.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 83.33422489677659,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 460.00000000000006,
+          "walking_seconds": 460.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 644.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 85.07796927174806,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 460.0,
+          "walking_seconds": 450.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 630.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 82.58734281530094,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 460.0,
+          "walking_seconds": 450.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 630.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 480.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 90.19839357661648,
+          "unsafe_seconds": 122.99504819373311,
+          "travel_seconds": 480.0,
+          "walking_seconds": 470.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 658.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 90.1062070975656,
+          "unsafe_seconds": 91.4078344102284,
+          "travel_seconds": 480.0,
+          "walking_seconds": 460.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 644.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 93.9684108012876,
+          "unsafe_seconds": 152.26214446129305,
+          "travel_seconds": 479.99999999999994,
+          "walking_seconds": 459.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 643.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 90.03511946871812,
+          "unsafe_seconds": 86.29497327736863,
+          "travel_seconds": 480.0,
+          "walking_seconds": 460.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 644.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 84.85647292407191,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 480.00000000000006,
+          "walking_seconds": 480.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 672.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 87.09089156344325,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 480.00000000000006,
+          "walking_seconds": 480.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 672.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 88.48818190128,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 480.0,
+          "walking_seconds": 470.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 658.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 86.3440094819676,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 480.0,
+          "walking_seconds": 470.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 658.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 500.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 94.06250170190967,
+          "unsafe_seconds": 122.99504819373311,
+          "travel_seconds": 500.0,
+          "walking_seconds": 480.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 672.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 93.94954043089894,
+          "unsafe_seconds": 91.4078344102284,
+          "travel_seconds": 500.0,
+          "walking_seconds": 480.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 672.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 98.07174413462094,
+          "unsafe_seconds": 172.26214446129305,
+          "travel_seconds": 499.99999999999994,
+          "walking_seconds": 479.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 671.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 93.98473528811797,
+          "unsafe_seconds": 93.078961749699,
+          "travel_seconds": 500.00000000000006,
+          "walking_seconds": 480.00000000000006,
+          "waiting_seconds": 20.0,
+          "distance_m": 672.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 88.61313959073857,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 500.00000000000006,
+          "walking_seconds": 500.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 700.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 90.82797081172467,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 500.00000000000006,
+          "walking_seconds": 500.00000000000006,
+          "waiting_seconds": 0.0,
+          "distance_m": 700.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 91.51644193373302,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 500.00000000000006,
+          "walking_seconds": 490.00000000000006,
+          "waiting_seconds": 10.0,
+          "distance_m": 686.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 90.08108873024902,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 499.99999999999994,
+          "walking_seconds": 489.99999999999994,
+          "waiting_seconds": 10.0,
+          "distance_m": 685.9999999999999,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 520.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 97.98093433077811,
+          "unsafe_seconds": 130.1473620542189,
+          "travel_seconds": 520.0,
+          "walking_seconds": 500.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 700.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 97.95004640312341,
+          "unsafe_seconds": 101.44013050966265,
+          "travel_seconds": 520.0,
+          "walking_seconds": 500.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 700.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 102.20901177836856,
+          "unsafe_seconds": 192.26214446129305,
+          "travel_seconds": 520.0,
+          "walking_seconds": 499.99999999999994,
+          "waiting_seconds": 20.0,
+          "distance_m": 699.9999999999999,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 98.19902999054814,
+          "unsafe_seconds": 113.078961749699,
+          "travel_seconds": 520.0,
+          "walking_seconds": 500.00000000000006,
+          "waiting_seconds": 20.0,
+          "distance_m": 700.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 92.36980625740523,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 520.0,
+          "walking_seconds": 520.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 728.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 94.58463747839133,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 520.0,
+          "walking_seconds": 520.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 728.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 94.50977526706636,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 520.0,
+          "walking_seconds": 510.00000000000006,
+          "waiting_seconds": 10.0,
+          "distance_m": 714.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 93.83775539691568,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 520.0,
+          "walking_seconds": 509.99999999999994,
+          "waiting_seconds": 10.0,
+          "distance_m": 713.9999999999999,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 540.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 102.01769843992341,
+          "unsafe_seconds": 148.56934070297825,
+          "travel_seconds": 540.0,
+          "walking_seconds": 520.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 728.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 102.1897861819659,
+          "unsafe_seconds": 121.44013050966265,
+          "travel_seconds": 540.0,
+          "walking_seconds": 520.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 728.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 106.5420787782009,
+          "unsafe_seconds": 212.26214446129302,
+          "travel_seconds": 539.9999999999999,
+          "walking_seconds": 519.9999999999999,
+          "waiting_seconds": 20.0,
+          "distance_m": 727.9999999999998,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 102.39568842612097,
+          "unsafe_seconds": 133.078961749699,
+          "travel_seconds": 540.0,
+          "walking_seconds": 520.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 728.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 96.10688550568665,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 540.0,
+          "walking_seconds": 540.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 756.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 98.34130414505799,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 540.0,
+          "walking_seconds": 540.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 756.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 97.5031086003997,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 540.0,
+          "walking_seconds": 530.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 742.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 97.59442206358234,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 540.0,
+          "walking_seconds": 530.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 742.0,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 560.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 105.86103177325674,
+          "unsafe_seconds": 148.56934070297825,
+          "travel_seconds": 560.0,
+          "walking_seconds": 540.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 756.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 106.35233738745413,
+          "unsafe_seconds": 141.44013050966265,
+          "travel_seconds": 560.0000000000001,
+          "walking_seconds": 540.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 756.0000000000001,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 110.85541211153424,
+          "unsafe_seconds": 232.26214446129302,
+          "travel_seconds": 559.9999999999999,
+          "walking_seconds": 539.9999999999999,
+          "waiting_seconds": 20.0,
+          "distance_m": 755.9999999999998,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 106.49902175945431,
+          "unsafe_seconds": 153.07896174969898,
+          "travel_seconds": 560.0,
+          "walking_seconds": 540.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 756.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 99.86355217235331,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 560.0,
+          "walking_seconds": 560.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 784.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 101.91820881314577,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 560.0,
+          "walking_seconds": 560.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 784.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 100.49644193373304,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 560.0,
+          "walking_seconds": 550.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 770.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 100.97781585881162,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 559.9999999999999,
+          "walking_seconds": 549.9999999999999,
+          "waiting_seconds": 10.0,
+          "distance_m": 769.9999999999998,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 580.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 109.85175850862475,
+          "unsafe_seconds": 157.97743019455424,
+          "travel_seconds": 580.0,
+          "walking_seconds": 560.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 784.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 110.45567072078747,
+          "unsafe_seconds": 161.44013050966265,
+          "travel_seconds": 580.0000000000001,
+          "walking_seconds": 560.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 784.0000000000001,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 115.16874544486757,
+          "unsafe_seconds": 252.26214446129302,
+          "travel_seconds": 579.9999999999999,
+          "walking_seconds": 559.9999999999999,
+          "waiting_seconds": 20.0,
+          "distance_m": 783.9999999999998,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 110.60235509278765,
+          "unsafe_seconds": 173.07896174969898,
+          "travel_seconds": 580.0,
+          "walking_seconds": 560.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 784.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 103.62021883901997,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 580.0,
+          "walking_seconds": 580.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 812.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 105.02724656426028,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 580.0,
+          "walking_seconds": 580.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 812.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 103.48977526706638,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 580.0,
+          "walking_seconds": 570.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 798.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 104.00171953239314,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 579.9999999999999,
+          "walking_seconds": 569.9999999999999,
+          "waiting_seconds": 10.0,
+          "distance_m": 797.9999999999998,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 600.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 114.08660866903902,
+          "unsafe_seconds": 177.97743019455424,
+          "travel_seconds": 600.0,
+          "walking_seconds": 580.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 812.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 114.55900405412079,
+          "unsafe_seconds": 181.44013050966265,
+          "travel_seconds": 600.0000000000001,
+          "walking_seconds": 580.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 812.0000000000001,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 119.39878950662863,
+          "unsafe_seconds": 272.262144461293,
+          "travel_seconds": 599.9999999999999,
+          "walking_seconds": 579.9999999999999,
+          "waiting_seconds": 20.0,
+          "distance_m": 811.9999999999998,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 114.7524195407203,
+          "unsafe_seconds": 193.07896174969898,
+          "travel_seconds": 600.0,
+          "walking_seconds": 580.0,
+          "waiting_seconds": 20.0,
+          "distance_m": 812.0,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 107.13257136587357,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 599.9999999999999,
+          "walking_seconds": 599.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 839.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 108.02057989759362,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 600.0,
+          "walking_seconds": 600.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 840.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 106.67800693673898,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 600.0,
+          "walking_seconds": 590.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 826.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 106.99505286572648,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 599.9999999999999,
+          "walking_seconds": 589.9999999999999,
+          "waiting_seconds": 10.0,
+          "distance_m": 825.9999999999998,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 620.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 118.25571404390976,
+          "unsafe_seconds": 197.97743019455424,
+          "travel_seconds": 620.0000000000001,
+          "walking_seconds": 600.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 840.0000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 118.75868917598027,
+          "unsafe_seconds": 201.44013050966265,
+          "travel_seconds": 620.0000000000002,
+          "walking_seconds": 600.0000000000002,
+          "waiting_seconds": 20.0,
+          "distance_m": 840.0000000000002,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 119.08126631789587,
+          "unsafe_seconds": 213.07896174969898,
+          "travel_seconds": 620.0000000000001,
+          "walking_seconds": 600.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 840.0000000000001,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 110.1774226506834,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 619.9999999999999,
+          "walking_seconds": 619.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 867.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 111.01391323092696,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 620.0,
+          "walking_seconds": 620.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 868.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 109.86826924832884,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 620.0,
+          "walking_seconds": 610.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 854.0,
+          "state": "walking"
+        },
+        "4": {
+          "exposure_degree_min": 109.98838619905982,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 619.9999999999999,
+          "walking_seconds": 609.9999999999999,
+          "waiting_seconds": 10.0,
+          "distance_m": 853.9999999999998,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 640.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 122.35904737724309,
+          "unsafe_seconds": 217.97743019455424,
+          "travel_seconds": 640.0000000000001,
+          "walking_seconds": 620.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 868.0000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 123.0720225093136,
+          "unsafe_seconds": 221.44013050966265,
+          "travel_seconds": 640.0000000000002,
+          "walking_seconds": 620.0000000000002,
+          "waiting_seconds": 20.0,
+          "distance_m": 868.0000000000002,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 123.3945996512292,
+          "unsafe_seconds": 233.07896174969898,
+          "travel_seconds": 640.0000000000001,
+          "walking_seconds": 620.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 868.0000000000001,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 113.17075598401674,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 639.9999999999999,
+          "walking_seconds": 639.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 895.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 114.0072465642603,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 640.0,
+          "walking_seconds": 640.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 896.0,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 112.98171953239316,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 639.9999999999999,
+          "walking_seconds": 629.9999999999999,
+          "waiting_seconds": 10.0,
+          "distance_m": 881.9999999999998,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 660.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 126.46238071057643,
+          "unsafe_seconds": 237.97743019455424,
+          "travel_seconds": 660.0000000000001,
+          "walking_seconds": 640.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 896.0000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 127.38535584264693,
+          "unsafe_seconds": 241.44013050966265,
+          "travel_seconds": 660.0000000000002,
+          "walking_seconds": 640.0000000000002,
+          "waiting_seconds": 20.0,
+          "distance_m": 896.0000000000002,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 127.70793298456253,
+          "unsafe_seconds": 253.07896174969898,
+          "travel_seconds": 660.0000000000001,
+          "walking_seconds": 640.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 896.0000000000001,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 116.16408931735008,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 659.9999999999999,
+          "walking_seconds": 659.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 923.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 117.00057989759364,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 660.0,
+          "walking_seconds": 660.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 923.9999999999999,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 115.9750528657265,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 659.9999999999999,
+          "walking_seconds": 649.9999999999999,
+          "waiting_seconds": 10.0,
+          "distance_m": 909.9999999999998,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 680.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 130.65355607447725,
+          "unsafe_seconds": 257.97743019455424,
+          "travel_seconds": 680.0000000000001,
+          "walking_seconds": 660.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 924.0000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 131.69868917598026,
+          "unsafe_seconds": 261.44013050966265,
+          "travel_seconds": 680.0000000000002,
+          "walking_seconds": 660.0000000000002,
+          "waiting_seconds": 20.0,
+          "distance_m": 924.0000000000002,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 131.92940046479532,
+          "unsafe_seconds": 273.078961749699,
+          "travel_seconds": 680.0000000000001,
+          "walking_seconds": 660.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 924.0000000000001,
+          "state": "walking"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 119.15742265068342,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 679.9999999999999,
+          "walking_seconds": 679.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 951.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 120.11856905975912,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 680.0,
+          "walking_seconds": 680.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 951.9999999999999,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 119.17213338935683,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 679.9999999999999,
+          "walking_seconds": 669.9999999999999,
+          "waiting_seconds": 10.0,
+          "distance_m": 937.9999999999998,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 700.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 134.9688449963867,
+          "unsafe_seconds": 277.97743019455424,
+          "travel_seconds": 700.0000000000001,
+          "walking_seconds": 680.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 952.0000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 135.88604942612847,
+          "unsafe_seconds": 281.44013050966265,
+          "travel_seconds": 700.0000000000002,
+          "walking_seconds": 680.0000000000002,
+          "waiting_seconds": 20.0,
+          "distance_m": 952.0000000000002,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 134.7319201319046,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 693.6597221792492,
+          "walking_seconds": 673.6597221792492,
+          "waiting_seconds": 20.0,
+          "distance_m": 943.1236110509489,
+          "state": "arrived"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 122.15075598401675,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 699.9999999999999,
+          "walking_seconds": 699.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 979.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 123.32856905975912,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 700.0,
+          "walking_seconds": 700.0,
+          "waiting_seconds": 0.0,
+          "distance_m": 979.9999999999999,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 122.35790320586047,
+          "unsafe_seconds": 92.47353770048451,
+          "travel_seconds": 700.0,
+          "walking_seconds": 690.0,
+          "waiting_seconds": 10.0,
+          "distance_m": 965.9999999999999,
+          "state": "walking"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 720.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 139.28217832972004,
+          "unsafe_seconds": 297.97743019455424,
+          "travel_seconds": 720.0000000000001,
+          "walking_seconds": 700.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 980.0000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 138.02212464507693,
+          "unsafe_seconds": 291.8515450618079,
+          "travel_seconds": 710.4114145521455,
+          "walking_seconds": 690.4114145521455,
+          "waiting_seconds": 20.0,
+          "distance_m": 966.5759803730036,
+          "state": "arrived"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 134.7319201319046,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 693.6597221792492,
+          "walking_seconds": 673.6597221792492,
+          "waiting_seconds": 20.0,
+          "distance_m": 943.1236110509489,
+          "state": "arrived"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 125.30528667233956,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 719.9999999999999,
+          "walking_seconds": 719.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 1007.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 126.9728329678508,
+          "unsafe_seconds": 10.531694666461,
+          "travel_seconds": 720.0000000000001,
+          "walking_seconds": 720.0000000000001,
+          "waiting_seconds": 0.0,
+          "distance_m": 1008.0000000000001,
+          "state": "walking"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 125.1918068814843,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 714.3426961012121,
+          "walking_seconds": 704.3426961012121,
+          "waiting_seconds": 10.0,
+          "distance_m": 986.0797745416969,
+          "state": "arrived"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 740.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 143.59551166305337,
+          "unsafe_seconds": 317.97743019455424,
+          "travel_seconds": 740.0000000000001,
+          "walking_seconds": 720.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 1008.0000000000001,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 138.02212464507693,
+          "unsafe_seconds": 291.8515450618079,
+          "travel_seconds": 710.4114145521455,
+          "walking_seconds": 690.4114145521455,
+          "waiting_seconds": 20.0,
+          "distance_m": 966.5759803730036,
+          "state": "arrived"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 134.7319201319046,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 693.6597221792492,
+          "walking_seconds": 673.6597221792492,
+          "waiting_seconds": 20.0,
+          "distance_m": 943.1236110509489,
+          "state": "arrived"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 128.5126587129224,
+          "unsafe_seconds": 0.0,
+          "travel_seconds": 739.9999999999999,
+          "walking_seconds": 739.9999999999999,
+          "waiting_seconds": 0.0,
+          "distance_m": 1035.9999999999998,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 127.31001149174253,
+          "unsafe_seconds": 12.175131825965696,
+          "travel_seconds": 721.6434371595049,
+          "walking_seconds": 721.6434371595049,
+          "waiting_seconds": 0.0,
+          "distance_m": 1010.3008120233068,
+          "state": "arrived"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 125.1918068814843,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 714.3426961012121,
+          "walking_seconds": 704.3426961012121,
+          "waiting_seconds": 10.0,
+          "distance_m": 986.0797745416969,
+          "state": "arrived"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 760.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 147.78942608258407,
+          "unsafe_seconds": 337.97743019455424,
+          "travel_seconds": 760.0000000000001,
+          "walking_seconds": 740.0000000000001,
+          "waiting_seconds": 20.0,
+          "distance_m": 1036.0,
+          "state": "walking"
+        },
+        "2": {
+          "exposure_degree_min": 138.02212464507693,
+          "unsafe_seconds": 291.8515450618079,
+          "travel_seconds": 710.4114145521455,
+          "walking_seconds": 690.4114145521455,
+          "waiting_seconds": 20.0,
+          "distance_m": 966.5759803730036,
+          "state": "arrived"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 134.7319201319046,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 693.6597221792492,
+          "walking_seconds": 673.6597221792492,
+          "waiting_seconds": 20.0,
+          "distance_m": 943.1236110509489,
+          "state": "arrived"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 131.95535233986914,
+          "unsafe_seconds": 12.175131825965694,
+          "travel_seconds": 758.2703732065213,
+          "walking_seconds": 758.2703732065213,
+          "waiting_seconds": 0.0,
+          "distance_m": 1061.5785224891297,
+          "state": "arrived"
+        },
+        "2": {
+          "exposure_degree_min": 127.31001149174253,
+          "unsafe_seconds": 12.175131825965696,
+          "travel_seconds": 721.6434371595049,
+          "walking_seconds": 721.6434371595049,
+          "waiting_seconds": 0.0,
+          "distance_m": 1010.3008120233068,
+          "state": "arrived"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 125.1918068814843,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 714.3426961012121,
+          "walking_seconds": 704.3426961012121,
+          "waiting_seconds": 10.0,
+          "distance_m": 986.0797745416969,
+          "state": "arrived"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 780.0,
+      "shortest": {
+        "1": {
+          "exposure_degree_min": 150.05356769057812,
+          "unsafe_seconds": 349.0130513545577,
+          "travel_seconds": 771.0356211600036,
+          "walking_seconds": 751.0356211600036,
+          "waiting_seconds": 20.0,
+          "distance_m": 1051.449869624005,
+          "state": "arrived"
+        },
+        "2": {
+          "exposure_degree_min": 138.02212464507693,
+          "unsafe_seconds": 291.8515450618079,
+          "travel_seconds": 710.4114145521455,
+          "walking_seconds": 690.4114145521455,
+          "waiting_seconds": 20.0,
+          "distance_m": 966.5759803730036,
+          "state": "arrived"
+        },
+        "3": {
+          "exposure_degree_min": 122.36889285407587,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 614.476539467655,
+          "walking_seconds": 594.476539467655,
+          "waiting_seconds": 20.0,
+          "distance_m": 832.267155254717,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 134.7319201319046,
+          "unsafe_seconds": 286.7386839289481,
+          "travel_seconds": 693.6597221792492,
+          "walking_seconds": 673.6597221792492,
+          "waiting_seconds": 20.0,
+          "distance_m": 943.1236110509489,
+          "state": "arrived"
+        }
+      },
+      "cooled": {
+        "1": {
+          "exposure_degree_min": 131.95535233986914,
+          "unsafe_seconds": 12.175131825965694,
+          "travel_seconds": 758.2703732065213,
+          "walking_seconds": 758.2703732065213,
+          "waiting_seconds": 0.0,
+          "distance_m": 1061.5785224891297,
+          "state": "arrived"
+        },
+        "2": {
+          "exposure_degree_min": 127.31001149174253,
+          "unsafe_seconds": 12.175131825965696,
+          "travel_seconds": 721.6434371595049,
+          "walking_seconds": 721.6434371595049,
+          "waiting_seconds": 0.0,
+          "distance_m": 1010.3008120233068,
+          "state": "arrived"
+        },
+        "3": {
+          "exposure_degree_min": 112.82877960365559,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 635.1595133896182,
+          "walking_seconds": 625.1595133896182,
+          "waiting_seconds": 10.0,
+          "distance_m": 875.2233187454653,
+          "state": "arrived"
+        },
+        "4": {
+          "exposure_degree_min": 125.1918068814843,
+          "unsafe_seconds": 104.64866952645022,
+          "travel_seconds": 714.3426961012121,
+          "walking_seconds": 704.3426961012121,
+          "waiting_seconds": 10.0,
+          "distance_m": 986.0797745416969,
+          "state": "arrived"
+        }
+      }
+    }
+  ]
+}

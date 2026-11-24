@@ -64,6 +64,20 @@ expected error or FAIL verdict was correctly detected.
 
 ## Limits and maintenance
 
+Routing policy tests also cover the opt-in shortest-distance baseline: a shorter
+unsafe route wins even with a large signal delay, actual waiting still contributes
+to its estimates, closures are respected, destination entrances are compared,
+invalid strategies are rejected, and the routing stage preserves the baseline
+strategy across rounds. Default safe-first tests remain in the same suite.
+
+Movement interval-observer tests also verify per-edge consumed time, outgoing-edge
+signal waits, saved countdowns, partial-edge progress, no post-arrival intervals,
+and exposure invariance across timestep sizes. Optional visualization checks in
+`tools/test_compare_misting.py` verify cumulative exposure/unsafe time and exclude
+unfinished pairs from completed-trip benefit calculations. Run these separately
+with `python -m unittest tools.test_compare_misting -v` after installing
+`tools/requirements.txt`; they are not part of the core suite.
+
 This guide describes behavioral coverage, not a measured line-coverage percentage.
 The suite is not exhaustive. Routing is exercised through pipeline integration
 and verification tests but has no dedicated test group yet. It does not establish

@@ -28,8 +28,7 @@ class TestOnRoundHook(unittest.TestCase):
         for stage in ("control_model", "environment_model", "heat_exposure_model",
                       "routingc_model", "requirements_verification"):
             self.assertIn(stage, reports)
-        self.assertEqual(reports["routingc_model"]["routes"][0]["route_policy"] in
-                         ("safe_route", "coolest_fallback"), True)
+        self.assertEqual(reports["routingc_model"]["routes"][0]["route_policy"], "minimum_exposure")
         # Each round gets its own reports, not a shared mutable dictionary.
         self.assertIsNot(calls[0][3], calls[1][3])
         self.assertEqual(calls[1][3]["routingc_model"]["routes"], [])

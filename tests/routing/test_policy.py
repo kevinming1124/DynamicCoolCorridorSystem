@@ -49,6 +49,37 @@ def edge_ids(result):
 
 
 class TestPolicyRouter(unittest.TestCase):
+    def test_shortest_distance_ignores_heat_and_signal_delay(self):
+        graph = diamond()
+        # Put a huge delay on the shorter unsafe route: distance still wins.
+        signal = StaticActuator("S", "traffic_signal", "A", 0, 0, controlled_edges=("AB",),
+                                default_wait_time_s=30, min_wait_time_s=0, max_wait_time_s=600,
+                                properties={"status": "on", "wait_time_s": 300})
+        graph = CampusGraph(graph.nodes, graph.edges, {"S": signal})
+        router = PolicyRouter(graph, {}, 2.5)
+        walkability = {e.edge_id: 0 for e in graph.edges}
+        result = router.plan("A", ["D"], SPEED, 1.0, walkability, strategy="shortest_distance")
+        self.assertEqual(edge_ids(result), ["AB", "BD"])
+        self.assertEqual(result.policy, "shortest_distance")
+        self.assertEqual(result.travel_time_s, 400)
+        self.assertAlmostEqual(result.cumulative_exposure_degree_min, 14 * 400 / 60)
+        self.assertEqual(edge_ids(router.plan("A", ["D"], SPEED, 1.0, walkability)), ["AC", "CD"])
+
+    def test_shortest_distance_respects_closures_and_destination_entrances(self):
+        graph = diamond()
+        router = PolicyRouter(graph, {"AB": 1.0}, 2.5)
+        walkability = {e.edge_id: 1 for e in graph.edges}
+        result = router.plan("A", ["D"], SPEED, 0.0, walkability, strategy="shortest_distance")
+        self.assertEqual(edge_ids(result), ["AC", "CD"])
+        # Resolve the nearest valid entrance, not the first entry in the list.
+        router = PolicyRouter(graph, {}, 2.5)
+        result = router.plan("A", ["D", "B"], SPEED, 0.0, walkability, strategy="shortest_distance")
+        self.assertEqual(edge_ids(result), ["AB"])
+        self.assertEqual(router.plan("A", ["A"], SPEED, 0.0, walkability,
+                                     strategy="shortest_distance").steps, ())
+        with self.assertRaises(ValueError):
+            router.plan("A", ["D"], SPEED, 0.0, walkability, strategy="unknown")
+
     def test_safe_route_wins_over_shorter_unsafe_route_for_any_preference(self):
         for preference in (0.0, 0.5, 1.0):
             with self.subTest(preference=preference):
@@ -94,6 +125,19 @@ class TestPolicyRouter(unittest.TestCase):
 
 
 class TestReplanning(unittest.TestCase):
+    def test_shortest_distance_strategy_reaches_routing_stage_and_persists(self):
+        graph = diamond()
+        simulator = PedestrianSimulator(graph)
+        router = RoutingModel.from_config(simulator, requests=[TripRequest(1, "A", "D")])
+        context = {"routing_strategy": "shortest_distance"}
+        with contextlib.redirect_stdout(io.StringIO()):
+            first = router.predict(ModelInput(graph, context=context))
+            second = router.predict(ModelInput(graph, context=context))
+        self.assertEqual(first.diagnostics["routes"][0]["edges"], ["AB", "BD"])
+        self.assertEqual(first.diagnostics["routing_strategy"], "shortest_distance")
+        self.assertEqual(second.diagnostics["replanned_routes"], [])
+        self.assertEqual(simulator.get_pedestrian(1).route, ["A", "B", "D"])
+
     def test_replace_remaining_route_keeps_progress_and_committed_edge(self):
         graph = diamond()
         simulator = PedestrianSimulator(graph)

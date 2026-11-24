@@ -5,6 +5,12 @@ It describes the current implementation and how to extend the project.
 
 ## Current state
 
+- Opt-in `--routing-strategy shortest_distance` provides a distance-only baseline;
+  the default is now `minimum_exposure`; `safe_first` remains an option. Generate
+  `6_shortest_vs_cooled.gif` with `python tools/compare_misting.py --mode routes`:
+  both runs use the same misters and differ only in routing strategy. CSV/JSON
+  include physical distance, exposure, travel time and initial route assignments.
+
 - Python version: 3.12
 - Java version: 21 or newer, with `JAVA_HOME` configured
 - Third-party dependencies: `pythermalcomfort`, `MoonLight 0.3.1` and its transitive dependencies
@@ -19,7 +25,7 @@ It describes the current implementation and how to extend the project.
 - Optional `--misting-count 0|4|6|10` loads nested USC placements from `misting_scenarios.json` without copying the map; omission retains original actuators. Every stage records the explicit selection in `diagnostics.misting_scenario`.
 - Misting uses a 10 m radius. `main.load_simulation_graph` cuts walkways at every mister's circle (`utils/graph/mist_zones.py`), so only the inside piece gets the full 10.8 F; the rest gets none. No stacking or distance decay. Environment also outputs uncooled air temperature and humidity, Heat Exposure turns them into `uncooled_utci_c`, and Control switches misters on at 35 C and off below 33 C of that uncooled UTCI. Scenario startup validates anchors and rejects touching/overlapping circles.
 - Local temperature: Environment adds a fixed -3..+3 F offset per walkway from OSM surface and nearby trees, green areas, parking, major roads, fountains and open plazas (`surroundings.json`, rules in `models/environment/config.json`)
-- Animations: `tools/make_animations.py` (optional matplotlib/Pillow in `tools/requirements.txt`) renders four GIFs into `docs/animations/` using `run_simulation(on_round=...)`
+- Animations: `tools/make_animations.py` (optional matplotlib/Pillow in `tools/requirements.txt`) renders six GIFs into `docs/animations/` using `run_simulation(on_round=...)`. `comparison` runs identical trips with/without misting; `route-comparison` compares shortest-distance and cooling-aware routing with the same misters. `tools/compare_misting.py` exposes settings and writes accumulated exposure/travel-time CSV, JSON and PNG alongside each paired GIF. Exposure observes exact movement intervals (including signal waits), stops at arrival, and verifies replay agrees with actual movement.
 - Coordinates: local `x_m` and `y_m` values in meters
 - Automated model and graph utility tests live under `tests/`; see `tests/README.md` for coverage and known gaps
 
@@ -402,6 +408,21 @@ Signal waits execute at controlled departures; see the model guides for current
 movement and control behavior.
 
 ## Current-condition verification
+
+The bundled configuration and CLI now default to `minimum_exposure`. This
+minimizes total walking-plus-waiting exposure under a fixed departure-time
+budget, default 2.5x fastest initial trip (`--max-travel-ratio` overrides).
+Exact Pareto-label search is used by routing and an independent constrained
+reference by verification. Replanning consumes the original budget, including
+elapsed walking/waiting and any committed edge; the ratio never resets. An
+infeasible budget selects fastest remaining travel and is reported as failed.
+Heat flags remain separate information. `shortest_distance` is independently
+checked against distance. The next paragraphs describe the optional legacy
+`safe_first` requirements rather than the new default.
+
+Regenerate with `python tools/compare_misting.py --mode routes --dt 20`, then
+`python tools/plot_route_differences.py`. The previous safety-first artifacts
+are archived in `docs/animations/safety_first`. Identical routes are labeled.
 
 Verification is registered after Pedestrian and audits current upstream evidence.
 If any available safe route exists, selection

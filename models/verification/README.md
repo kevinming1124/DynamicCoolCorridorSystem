@@ -11,7 +11,23 @@ All route assessments use the current round's heat and signal settings.
 
 ## Route policy
 
-For each pedestrian's remaining journey:
+For the default `minimum_exposure` strategy, independently minimize total
+walking-plus-waiting exposure, then time, under the fixed departure-time budget.
+The budget is the configured ratio (2.5 by default) times the fastest initial
+trip. The initial fastest time is checked independently; elapsed walking and
+waiting consume the same budget across all rounds. Exact exposure/time
+Pareto-label search verifies constrained optimality, retaining warmer/faster
+prefixes that may be needed to meet the deadline. If the budget becomes
+infeasible, selection must use the fastest remaining route and the arrival
+bound fails explicitly. The budget is never silently relaxed.
+
+`shortest_distance` is independently checked against minimum walking distance,
+ignoring waiting and heat for selection. `selected_route_safe` is still reported
+by MoonLight/STREL for all strategies, but does not reject minimum-exposure or
+distance-only selection merely because the route crosses a heat threshold.
+Actuator, movement and evidence checks remain active.
+
+The following rules apply only to the optional legacy `safe_first` strategy:
 
 1. If any accessible, unblocked safe route exists, the selected route must be safe.
    Safety uses Heat Exposure's authoritative `unsafe_heat` flag (currently UTCI
@@ -71,7 +87,8 @@ current safe/unsafe flags, preventing another safe campus path from hiding an
 unsafe selected segment. It caches the compiled monitor and uses MoonLight
 0.3.1's numeric Java entry point to avoid full signal/graph console dumps.
 
-Python uses safe-subgraph Dijkstra for safe-route existence, time Dijkstra for
+Python uses an independent exact constrained exposure/time search for the new
+default, safe-subgraph Dijkstra for safe-route existence, time Dijkstra for
 the independent arrival reference, and additive exposure/time Dijkstra for the
 fallback; the hottest segment only breaks exact exposure ties.
 

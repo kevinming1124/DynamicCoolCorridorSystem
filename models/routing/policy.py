@@ -1,4 +1,11 @@
-"""Heat-safety route policy used when Routing assigns a trip.
+"""Route objectives used when Routing assigns or replans a trip.
+
+The pipeline default is minimum_exposure: total walking-plus-waiting exposure
+is minimized under a fixed departure-time travel budget, with time breaking ties.
+The exact constrained search keeps nondominated exposure/time labels. The
+shortest_distance strategy ignores heat and waiting when selecting a path.
+
+The optional legacy safe_first strategy follows the rules below.
 
 Order of decisions for one trip, using the current round's heat:
 
@@ -129,12 +136,58 @@ class PolicyRouter:
                 "maximum_exposure_rate_c": hottest, "maximum_utci_c": hottest_utci}
 
     # -- policy ----------------------------------------------------------------
+    def _bounded_exposure(self, start, targets, speed, limit):
+        """Exact resource-constrained path search with nondominated labels.
+
+        A single Dijkstra label per node is insufficient: a warmer but faster
+        prefix may be needed to reach the destination within the deadline.
+        Exposure is primary and travel time breaks ties. No time discretization.
+        """
+        def cost(node, edge):
+            duration = sum(self._durations(node, edge, speed))
+            return self._rate(edge) * duration / 60, duration
+
+        unconstrained = self._search(start, targets, cost)
+        if unconstrained is None or self.summarize(unconstrained, speed)["travel_time_s"] <= limit + 1e-6:
+            return unconstrained
+        targets, serial = set(targets), count()
+        # (exposure, time, node, parent label, incoming step)
+        root = (0.0, 0.0, start, None, None)
+        labels = {node: [] for node in self.adjacency}
+        labels[start].append(root)
+        queue = [(0.0, 0.0, next(serial), root)]
+        while queue:
+            exposure, duration, _, label = heapq.heappop(queue)
+            node = label[2]
+            if not any(item is label for item in labels[node]):
+                continue
+            if node in targets:
+                steps = []
+                while label[3] is not None:
+                    steps.append(label[4])
+                    label = label[3]
+                return tuple(reversed(steps))
+            for neighbor, edge in self.adjacency[node]:
+                added_exposure, added_time = cost(node, edge)
+                e, t = exposure + added_exposure, duration + added_time
+                if t > limit + 1e-6 or any(old[0] <= e and old[1] <= t for old in labels[neighbor]):
+                    continue
+                labels[neighbor] = [old for old in labels[neighbor]
+                                    if not (e <= old[0] and t <= old[1])]
+                new = (e, t, neighbor, label, (node, neighbor, edge.edge_id))
+                labels[neighbor].append(new)
+                heapq.heappush(queue, (e, t, next(serial), new))
+        return None
+
     def plan(self, start: str, targets: Iterable[str], speed: float, preference: float,
              walkability: Mapping[str, float], *, force_fallback: bool = False,
-             prefix_time_s: float = 0.0) -> RoutePlan | None:
+             prefix_time_s: float = 0.0, strategy: str = "safe_first",
+             time_limit_s: float | None = None) -> RoutePlan | None:
         """Plan from ``start``. When replanning mid-trip, ``prefix_time_s`` is the
         unavoidable time to finish the current edge, and ``force_fallback`` is
         set when that edge is unsafe (so no fully safe journey exists)."""
+        if strategy not in ("minimum_exposure", "safe_first", "shortest_distance"):
+            raise ValueError(f"Unknown routing strategy: {strategy}")
         targets = list(targets)
         if start in targets:
             return RoutePlan((), "already_at_destination", 0, 0, 0, 0, 0, 0, 0, True)
@@ -157,6 +210,34 @@ class PolicyRouter:
         fastest_time = self.summarize(fastest, speed)["travel_time_s"]
         # The bound covers the whole remaining journey, including the prefix.
         limit = self.ratio * (prefix_time_s + fastest_time) - prefix_time_s + 1e-6
+
+        if strategy == "minimum_exposure":
+            if time_limit_s is not None:
+                if not math.isfinite(time_limit_s):
+                    raise ValueError("time_limit_s must be finite")
+                limit = time_limit_s - prefix_time_s
+            steps = self._bounded_exposure(start, targets, speed, limit)
+            feasible = steps is not None
+            if not feasible:
+                # Changed conditions can make a departure-time budget impossible.
+                # Continue by the fastest route and explicitly report the miss.
+                steps = self._bounded_exposure(start, targets, speed, fastest_time)
+            summary = self.summarize(steps, speed)
+            return RoutePlan(steps, "minimum_exposure", fastest_time_s=fastest_time,
+                             within_time_bound=feasible,
+                             note=("minimum total exposure within the departure-time travel budget"
+                                   if feasible else "travel budget infeasible under current conditions; fastest route used"),
+                             **summary)
+
+        if strategy == "shortest_distance":
+            # Experimental baseline: heat, signal delays and comfort preference
+            # never affect selection. Accessibility/closures still apply.
+            steps = self._search(start, targets, lambda node, edge: (edge.distance_m,))
+            summary = self.summarize(steps, speed)
+            return RoutePlan(steps, "shortest_distance", fastest_time_s=fastest_time,
+                             within_time_bound=summary["travel_time_s"] <= limit,
+                             note="distance-only experimental baseline; heat safety is audited independently",
+                             **summary)
 
         safe = None if force_fallback else self._search(start, targets, comfort_cost, self._safe)
         if safe is not None:

@@ -52,7 +52,7 @@ class Segment:
         return self.edge.properties["unsafe_heat"] == 0.0
 
 
-POLICY_VIOLATION_MESSAGE = "Selected route does not satisfy the safe-first/coolest-fallback policy"
+POLICY_VIOLATION_MESSAGE = "Selected route does not satisfy the declared routing objective"
 FALLBACK_RANKING = ("cumulative_exposure_degree_min", "maximum_exposure_rate_c", "travel_time_s")
 
 
@@ -185,6 +185,10 @@ class RouteNetwork:
                     continue
                 if mode == "time":
                     candidate = (cost[0] + segment.duration_s,)
+                elif mode == "distance":
+                    # One fixed speed per person: walking time is proportional
+                    # to distance and excludes signal waiting.
+                    candidate = (cost[0] + segment.walking_s,)
                 elif mode == "bottleneck":
                     candidate = (max(cost[0], segment.rate),)
                 else:
@@ -195,8 +199,42 @@ class RouteNetwork:
                     heapq.heappush(queue, (candidate, next(serial), neighbor))
         return None
 
+    def bounded_exposure(self, start, destinations, speed, deadline):
+        """Independent exact audit reference with exposure/time Pareto labels."""
+        best_unbounded = self.search(start, destinations, speed, mode="exposure")
+        if best_unbounded is None or metrics(best_unbounded)["travel_time_s"] <= deadline + 1e-6:
+            return best_unbounded
+        targets = {destinations} if isinstance(destinations, str) else set(destinations)
+        counter = count()
+        root = (0.0, 0.0, start, None, None)
+        fronts = {node: [] for node in self.adjacency}
+        fronts[start] = [root]
+        heap = [(0.0, 0.0, next(counter), root)]
+        while heap:
+            exposure, duration, _, label = heapq.heappop(heap)
+            node = label[2]
+            if not any(label is item for item in fronts[node]):
+                continue
+            if node in targets:
+                path = []
+                while label[3] is not None:
+                    path.append(label[4])
+                    label = label[3]
+                return list(reversed(path))
+            for neighbor, edge in self.adjacency[node]:
+                segment = self.segment(edge, node, neighbor, speed)
+                e, t = exposure + segment.exposure, duration + segment.duration_s
+                if t > deadline + 1e-6 or any(p[0] <= e and p[1] <= t for p in fronts[neighbor]):
+                    continue
+                fronts[neighbor] = [p for p in fronts[neighbor] if not (e <= p[0] and t <= p[1])]
+                new = (e, t, neighbor, label, segment)
+                fronts[neighbor].append(new)
+                heapq.heappush(heap, (e, t, next(counter), new))
+        return None
 
-def audit_route(network, person, monitor, maximum_ratio, tolerance, destinations=None):
+
+def audit_route(network, person, monitor, maximum_ratio, tolerance, destinations=None, *,
+                strategy="safe_first", time_budget_s=None):
     pid = person["pedestrian_id"]
     if person["state"] == "arrived":
         return {"pedestrian_id": pid, "status": NA, "reason": "already_arrived",
@@ -224,11 +262,37 @@ def audit_route(network, person, monitor, maximum_ratio, tolerance, destinations
                       fallback_status=NA, reason="no_available_path")
         return record
     fastest = metrics(prefix + fastest_tail)["travel_time_s"]
-    arrival_valid = selected["travel_time_s"] <= maximum_ratio * fastest + tolerance
-    record.update(fastest_time_s=fastest, maximum_allowed_time_s=maximum_ratio * fastest,
+    remaining_limit = maximum_ratio * fastest
+    if strategy == "minimum_exposure":
+        if time_budget_s is None:
+            raise ValueError("Minimum-exposure verification requires the departure-time budget")
+        elapsed = person["total_travel_time_sec"] + person["total_wait_time_sec"]
+        remaining_limit = time_budget_s - elapsed
+        record.update(departure_time_budget_s=time_budget_s, elapsed_travel_time_s=elapsed)
+    arrival_valid = selected["travel_time_s"] <= remaining_limit + tolerance
+    record.update(fastest_time_s=fastest, maximum_allowed_time_s=remaining_limit,
                   bounded_arrival_status=PASS if arrival_valid else FAIL,
                   fallback_status=NA, optimal_fallback=None)
-    if safe_exists:
+    if strategy == "minimum_exposure":
+        prefix_duration = metrics(prefix)["travel_time_s"]
+        optimal_tail = network.bounded_exposure(start, destination, speed, remaining_limit - prefix_duration)
+        feasible = optimal_tail is not None
+        if not feasible:
+            optimal_tail = network.bounded_exposure(
+                start, destination, speed, metrics(fastest_tail)["travel_time_s"])
+        optimal = metrics(prefix + optimal_tail)
+        selection_valid = not violations and not lexicographically_worse(
+            selected, optimal, ("cumulative_exposure_degree_min", "travel_time_s"), tolerance)
+        selection_valid = selection_valid and (arrival_valid if feasible else
+                                              selected["travel_time_s"] <= fastest + tolerance)
+        record.update(reason="minimum_exposure_within_budget" if feasible else "travel_budget_infeasible",
+                      travel_budget_feasible=feasible,
+                      optimal_exposure_route={**optimal, "edge_ids": [s.edge.edge_id for s in prefix + optimal_tail]})
+    elif strategy == "shortest_distance":
+        optimal_tail = network.search(start, destination, speed, mode="distance")
+        selection_valid = not violations and selected["walking_time_s"] <= metrics(prefix + optimal_tail)["walking_time_s"] + tolerance
+        record["reason"] = "shortest_distance_baseline"
+    elif safe_exists:
         selection_valid = route_safe and not violations
         record["reason"] = "safe_route_required"
     else:
@@ -246,9 +310,12 @@ def audit_route(network, person, monitor, maximum_ratio, tolerance, destinations
         violations.append(POLICY_VIOLATION_MESSAGE)
     externally_paused = person["state"] == "waiting" and person["signal_wait_remaining_sec"] == 0
     if not arrival_valid and not externally_paused:
-        violations.append("Remaining journey exceeds the independent arrival bound")
+        violations.append("Journey exceeds its departure-time travel budget" if strategy == "minimum_exposure"
+                          else "Remaining journey exceeds the independent arrival bound")
     record["route_selection_status"] = PASS if selection_valid else FAIL
     record["route_policy_outcome"] = (
+        "MINIMUM_EXPOSURE" if selection_valid and strategy == "minimum_exposure" else
+        "SHORTEST_DISTANCE" if selection_valid and strategy == "shortest_distance" else
         "SAFE_ROUTE" if selection_valid and safe_exists else
         "COOLEST_FALLBACK" if selection_valid else "POLICY_VIOLATION")
     record["status"] = aggregate((record["route_selection_status"], record["bounded_arrival_status"]))

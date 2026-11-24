@@ -58,7 +58,32 @@ The main pipeline does not depend on the optional [demo](demo/README.md) or
 [osm_build](osm_build/README.md) folders. They contain standalone visualizations
 and tools for rebuilding the exported dataset, respectively.
 
-## Heat-safety policy
+## Default: minimum exposure with a travel budget
+
+The bundled pipeline configuration and CLI default to `minimum_exposure`.
+Selection minimizes total `heat_exposure_rate * (walking + waiting minutes)`,
+then travel time, over accessible and unblocked routes. Heat flags and comfort
+preferences do not filter candidates. The budget is fixed at departure as
+`maximum_arrival_ratio` (default 2.5) times the fastest trip including signals.
+`--max-travel-ratio` or `context["maximum_arrival_ratio"]` overrides the ratio.
+
+Exact constrained search retains nondominated exposure/time labels; a warmer
+but faster prefix is retained when needed to meet the deadline. There is no
+time discretization or fallback-to-fastest approximation when a constrained
+optimum exists. Worst-case label counts can grow on more complex maps.
+Replanning subtracts elapsed walking/waiting and any committed edge from the
+original budget. It never grants a fresh budget or changes objectives after
+crossing a heat threshold. If changed conditions make the budget impossible,
+the fastest remaining route is used and the failed limit is reported explicitly.
+Route records include `time_budget_s` and `fastest_minutes`.
+
+Select `--routing-strategy safe_first` for the previous policy below, or
+`shortest_distance` for a distance-only baseline. Programmatic calls select
+the strategy in context. Custom legacy configuration dictionaries without a
+strategy preserve their old behavior; the bundled config explicitly sets the
+new default. Preferences affect only safety-first routing.
+
+## Optional legacy heat-safety policy
 
 Each trip is planned with the current round's heat (`models/routing/policy.py`):
 
@@ -109,7 +134,8 @@ committed current edge (partly walked, or with a sampled signal wait), otherwise
 at the current node; the committed edge and its countdown are kept. The route is
 replaced only when the result differs, using
 `PedestrianSimulator.replace_remaining_route`. If the committed edge is itself
-unsafe, no fully safe journey remains, so the coolest fallback is used.
+unsafe, only the optional safety-first strategy enters its coolest fallback.
+Minimum-exposure routing keeps its objective and departure-time budget.
 Diagnostics list `replanned_routes` for the round and `replan_count_total`.
 
 `--routes` remains accepted as a legacy **trip request** format: only first/last
@@ -124,10 +150,27 @@ Direct calls to PedestrianSimulator.from_routes_file still assign fixed paths.
 
 ## Verification policy and remaining limitations
 
-The final verifier independently checks safe-first selection, or the coolest
-fallback when no safe route exists, plus the 2.5x time bound. The router follows
-the same policy, so it should pass; a safe route that cannot meet the time bound
-is still chosen and fails only the arrival check. See the
+### Distance-only experimental baseline
+
+`python main.py --routing-strategy shortest_distance` selects a distance-only
+Dijkstra baseline; the pipeline default is `minimum_exposure`. Programmatic runs select
+it via `context["routing_strategy"]`. Both initial assignment and remaining-route
+replanning use the selected strategy. It minimizes physical walkway distance
+over accessible, unblocked edges to any resolved destination entrance, ignoring
+heat, comfort preference and signal waits during selection. Measured time and
+exposure still include actual signal waits, and mid-edge commitments are retained.
+Diagnostics identify `routing_strategy` and each baseline plan's
+`route_policy="shortest_distance"`. Invalid strategy names are rejected.
+
+The independent verifier checks the declared objective and separately reports
+heat safety. Distance selection is checked by distance alone. Run
+`python tools/compare_misting.py --mode routes` to compare shortest-distance and
+the existing cooling-aware policy under identical misting conditions; see the
+root README for output definitions and interpretation.
+
+The verifier independently checks constrained minimum exposure and the fixed
+departure-time budget for the default, or the legacy rules for `safe_first`.
+All actuator, movement and heat-evidence checks remain active. See the
 [verification guide](../verification/README.md) for audit behavior.
 
 Pedestrians now execute signal delays before controlled departures; see

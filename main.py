@@ -320,6 +320,10 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Environment scenario (default: hot)",
     )
     demand = parser.add_mutually_exclusive_group()
+    parser.add_argument("--routing-strategy", choices=("minimum_exposure", "safe_first", "shortest_distance"),
+                        default="minimum_exposure", help="Routing policy (default: minimum_exposure)")
+    parser.add_argument("--max-travel-ratio", type=float, default=None,
+                        help="Travel-time budget relative to fastest trip, including waits (default: routing config, 2.5)")
     demand.add_argument("--trips", type=Path,
                         help="Trip requests with pedestrian IDs, origin/destination and comfort preference")
     demand.add_argument(
@@ -403,6 +407,8 @@ def main() -> None:
         context={
             "time": arguments.time,
             "scenario": arguments.scenario,
+            "routing_strategy": arguments.routing_strategy,
+            **({"maximum_arrival_ratio": arguments.max_travel_ratio} if arguments.max_travel_ratio is not None else {}),
             "dataset_dir": str(arguments.dataset),
             "pedestrian_dt_sec": arguments.pedestrian_dt,
             **({"misting_scenario": misting_scenario} if misting_scenario is not None else {}),

@@ -1,6 +1,7 @@
 {
   "model_name": "routingc_model",
-  "description": "Safe-first routing: routingc distance/comfort cost on safe walkways, else the least-exposure coolest fallback, within a 2.5x time bound.",
+  "description": "Minimum total walking-plus-waiting heat exposure within a departure-time travel budget; optional legacy safety-first and shortest-distance policies.",
+  "routing_strategy": "minimum_exposure",
   "enabled": true,
   "property_target": "edge",
   "output_properties": ["walkability", "blocked", "planned_pedestrians"],

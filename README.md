@@ -150,9 +150,15 @@ the graph produced by the previous stage, including accumulated properties.
 ## Requirements verification audit
 
 Verification audits every round without changing routes, commands, or movement.
-It requires a safe route whenever one exists; otherwise it checks the coolest
-fallback by cumulative exposure, then hottest segment, then travel time. The 2.5x
-arrival bound is checked independently and never restricts route selection.
+The default `minimum_exposure` policy minimizes total walking-plus-waiting heat
+exposure within a departure-time travel budget. The budget is 2.5 times the
+fastest available trip at assignment by default; `--max-travel-ratio` changes it.
+Elapsed walking and waiting consume the same budget across replanning rounds.
+An independent constrained search checks optimality and the budget. If changing
+conditions make it impossible, the fastest remaining route is used and the
+budget violation is reported explicitly. Heat-threshold safety remains reported
+separately. Optional `safe_first` preserves the previous safety-first policy;
+`shortest_distance` is checked against its distance-only objective.
 All checks use current conditions; there is no heat prediction or forecast input.
 
 Run automated USC audit checks using real upstream model evidence:
@@ -163,15 +169,14 @@ python -m unittest tests.verification.test_model
 
 Per-pedestrian results, actuator checks and round history are in
 `diagnostics.verification`, saved as `round_001/06_requirements_verification.json`
-when debugging is enabled. Routing now follows the same safe-first and
-coolest-fallback policy and replans walking pedestrians; verification still
-audits it independently and never changes routes. See
+when debugging is enabled. Routing replans walking pedestrians using the selected
+objective; verification audits it independently and never changes routes. See
 [`models/verification/README.md`](models/verification/README.md) for scope,
 input evidence, result codes and commands.
 
 ## Animations
 
-`tools/make_animations.py` renders four GIFs from real pipeline runs on the USC
+`tools/make_animations.py` renders six GIFs from real pipeline runs on the USC
 map into `docs/animations/`. Walkways are coloured by felt heat (UTCI; 38 C and
 above is unsafe, drawn thicker), misters are blue when on, and signals show
 their current wait. Buildings and green areas come from the bundled OSM file.
@@ -182,20 +187,130 @@ their current wait. Buildings and green areas come from the bundled OSM file.
 | `2_ten_trips.gif` | Hot day from 11:00, 10 pedestrians: safe routes (green), coolest fallbacks (orange), replanning and the Verification result |
 | `3_with_misters.gif` | Hot day 10:00-17:00 with 10 misters, with a close-up of one mister zone |
 | `4_without_misters.gif` | The same day and close-up with no misters, for comparison |
+| `5_trip_comparison.gif` | Synchronized identical trips with 0 vs 10 controlled misters, accumulated exposure, and walking-plus-waiting travel time |
+| `6_shortest_vs_cooled.gif` | Shortest-distance vs cooling-aware routing with identical misters in both runs; distance, travel time and accumulated exposure |
 
 ![A day on campus](docs/animations/1_day_on_campus.gif)
 ![Ten trips](docs/animations/2_ten_trips.gif)
 
-Install the optional plotting packages once, then render (about 2-3 minutes):
+Install the optional plotting packages once, then render (runtime varies;
+the paired comparison adds two complete pedestrian simulations):
 
 ```powershell
 python -m pip install -r tools/requirements.txt
 python tools/make_animations.py all
 ```
 
-Use `day`, `trips` or `misting` instead of `all` to render one set. The script
+Use `day`, `trips`, `misting`, `comparison` or `route-comparison` instead of `all` to render one set. The script
 records a small snapshot each round through `run_simulation(on_round=...)`,
 so it writes no debug files. The trips GIF uses `models/routing/example_ten_trips.json`.
+
+### Paired pedestrian experiment
+
+Generate just the synchronized comparison, or customize the experiment:
+
+```powershell
+python tools/make_animations.py comparison
+python tools/compare_misting.py --misting-count 4 --time 13:00 --duration-min 25 --out debug/paired-4
+python tools/compare_misting.py --trips models/routing/example_signal_trips.json --dt 5
+```
+
+The default compares the same ten trip requests with zero and ten controlled
+misters under hot weather held at 11:00. Origins, destinations, speeds,
+preferences, signal controller, timestep (10 seconds), and observation period
+(at most 20 minutes) match; each router independently adapts to its conditions.
+The elapsed clock advances movement, while weather and shade stay fixed.
+Rendering samples every two steps; `--frame-every` and `--fps` control playback.
+
+The shared-scale maps show pedestrian IDs, remaining routes, and misting zones.
+A running chart and per-trip table show accumulated exposure and travel time.
+Exposure is the integral of `heat_exposure_rate` (UTCI above 26 C) over actual
+walking and signal-wait minutes, in degree-minutes, using each traversed edge
+and the outgoing edge while waiting. The movement engine reports exact consumed
+intervals, including partial edges and multi-edge steps; observations stop at
+arrival. Travel time includes both walking and waiting. These are simulated
+model outputs, not measured physiological dose or field validation.
+
+Alongside `5_trip_comparison.gif`, the tool saves a final `.png`, a per-trip
+`.csv`, and a `.json` with settings, requests, and per-step metrics (including
+unsafe time). Completed-pair exposure savings are baseline minus misting;
+travel-time change is misting minus baseline. Unfinished or unassigned trips
+are labeled and have no completed-pair benefit calculation. Increase
+`--duration-min` for unfinished journeys. Physical geometry is shared, but
+misting runs split walkways at zone boundaries, so edge counts are not comparable.
+
+Optional experiment checks, with plotting dependencies installed:
+
+```powershell
+python -m unittest tools.test_compare_misting -v
+```
+
+### Shortest path versus minimum-exposure route
+
+```powershell
+python tools/make_animations.py route-comparison
+python tools/compare_misting.py --mode routes --dt 20 --max-travel-ratio 2.5
+python tools/compare_misting.py --mode routes --max-travel-ratio 1.25 --out debug/tighter-budget
+python tools/compare_misting.py --mode routes --routing-strategy safe_first --out debug/safety-first
+python main.py --routing-strategy minimum_exposure --max-travel-ratio 1.25
+python main.py --routing-strategy safe_first
+```
+
+Both runs have identical misting layouts, weather, shade, signal controller,
+trip requests and pedestrian speeds. The baseline minimizes distance, ignoring
+heat and waiting during selection. The default comparison policy minimizes
+actual modeled walking-plus-waiting exposure, with shorter time breaking ties,
+subject to a fixed departure-time travel budget. The limit is relative to the
+fastest trip including waits, not to the shortest-distance route. Preferences
+are retained in input but affect only the optional `safe_first` policy.
+
+Exact constrained routing retains nondominated exposure/time alternatives;
+it does not simply reject an overlong coolest route and choose the fastest.
+Replanning preserves traveled segments and sampled signal waits, consumes the
+original budget, and never switches to safety-first after crossing a heat flag.
+The default ratio is 2.5. With changing conditions a budget may become infeasible;
+then the fastest route is selected and the failed limit is reported, not hidden.
+
+`6_shortest_vs_cooled` GIF/PNG/CSV/JSON files identify the selected objective and
+time limit. The historical `cooled` export prefix is retained; it now denotes
+minimum exposure by default. Exports include assignments, fixed time budgets,
+final actual routes, distance, exposure, travel time, unsafe heat time, and
+`same_initial_route`/`same_final_route`. Exposure saved is baseline minus the
+comparison policy; travel-time change is comparison minus baseline.
+
+Verification independently checks each declared objective and keeps heat-safety
+flags as separate information. A valid minimum-exposure route may cross 38 C
+UTCI; it is not automatically rejected by the old safety-first requirement.
+Under fixed conditions it can equal the shortest path, or reduce exposure if an
+alternative within the budget helps. No different route or large benefit is
+forced. Snapshot optimization does not predict future weather or clinical risk.
+The previous safety-first experiment is preserved in `docs/animations/safety_first/`.
+
+### Route-difference figure
+
+After generating the route comparison, render P10, the trip with a route difference in the current experiment:
+
+```powershell
+python tools/plot_route_differences.py
+python tools/plot_route_differences.py --input docs/animations/6_shortest_vs_cooled.json --out docs/animations
+```
+
+The command reads saved results without rerunning the simulation. It writes
+`7_route_differences.png`, an editable `.svg`, and a `.csv` of changes. Each panel
+enlarges the differing sections and includes a full-trip context map. Shared
+walkways are gray, shortest-only sections orange, and cooling-aware-only sections
+dashed blue; misting circles show modeled coverage. Tables compare accumulated
+exposure, walking-plus-waiting travel time, unsafe heat time and distance.
+Changes are cooling-aware minus shortest, calculated before rounding.
+
+The figure uses completed final trajectories, including replanning, and verifies
+their lengths against recorded walking distance. Identical routes are explicitly
+labeled instead of being presented as a difference. The archived safety-first
+experiment retains P9's previous later detour. Both runs must use the same
+misting layout, and the current dataset/configuration must reproduce the recorded
+geometry. Choose one or more trips with `--pedestrians 10` or `--pedestrians 5 8 9 10`;
+the layout adjusts to the number selected. Selection affects only this figure and its CSV;
+the full experiment retains all ten trips.
 
 ## Automated tests
 

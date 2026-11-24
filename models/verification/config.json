@@ -1,6 +1,6 @@
 {
   "model_name": "requirements_verification",
-  "description": "Audit current-condition safe-first routing, coolest fallback, independent arrival bound, and implemented actuator response.",
+  "description": "Audit the declared route objective: time-constrained minimum exposure, optional safety-first or shortest distance; preserve heat-safety reporting and actuator checks.",
   "enabled": true,
   "property_target": "edge",
   "output_properties": [

@@ -395,6 +395,41 @@ class TestSignalWaiting(unittest.TestCase):
 
     # Inherited movement tests assume 1.4 m/s; do not re-run them at 1 m/s.
 
+    def test_interval_observer_counts_each_edge_wait_and_stops_at_arrival(self):
+        graph = self.with_signals(self.signal())
+        intervals = []
+        move_pedestrian(self.pedestrian, graph, 200,
+                        on_interval=lambda edge, seconds: intervals.append((edge.edge_id, seconds)))
+        self.assertEqual(intervals, [("E1", 100), ("E2", 10), ("E2", 50)])
+        move_pedestrian(self.pedestrian, graph, 200,
+                        on_interval=lambda edge, seconds: self.fail("Arrived agent accrued exposure"))
+
+    def test_interval_exposure_is_independent_of_timestep(self):
+        graph = self.with_signals(self.signal())
+        # Different rates make attributing the wait to the wrong edge observable.
+        graph = graph.with_edge_property("heat_exposure_rate", {"E1": 2.0, "E2": 8.0})
+        for timesteps in ([200], [105, 5, 20, 70], [1] * 200):
+            with self.subTest(timesteps=timesteps[:4]):
+                pedestrian = replace(self.pedestrian, route=list(self.pedestrian.route))
+                exposure = []
+                for dt in timesteps:
+                    move_pedestrian(pedestrian, graph, dt, on_interval=lambda e, seconds:
+                                    exposure.append(e.properties["heat_exposure_rate"] * seconds / 60))
+                self.assertAlmostEqual(sum(exposure), (100 * 2 + 60 * 8) / 60)
+                self.assertEqual(pedestrian.state, PedestrianState.ARRIVED)
+
+    def test_interval_observer_counts_partial_current_edge_and_saved_wait(self):
+        graph = self.with_signals(self.signal())
+        move_pedestrian(self.pedestrian, graph, 105)
+        intervals = []
+        move_pedestrian(self.pedestrian, graph, 10,
+                        on_interval=lambda e, seconds: intervals.append((e.edge_id, seconds)))
+        self.assertEqual(intervals, [("E2", 5), ("E2", 5)])
+        intervals.clear()
+        move_pedestrian(self.pedestrian, graph, 100,
+                        on_interval=lambda e, seconds: intervals.append((e.edge_id, seconds)))
+        self.assertEqual(intervals, [("E2", 45)])
+
     def test_partial_wait_and_controller_change(self):
         graph = self.with_signals(self.signal())
         move_pedestrian(self.pedestrian, graph, 105)
