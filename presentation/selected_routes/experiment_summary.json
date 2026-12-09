@@ -1,0 +1,66 @@
+{
+  "selection_note": "Selected examples ranked using the same model; not an unbiased campus benefit estimate.",
+  "ordered_pairs_screened": 506,
+  "positive_saving_pairs": 66,
+  "selected_pairs": 4,
+  "all_arrived": true,
+  "audit_status": {
+    "shortest": "PASS",
+    "cooled": "PASS"
+  },
+  "baseline_exposure_degree_min": 545.1765053216355,
+  "minimum_exposure_degree_min": 497.28595031675155,
+  "exposure_saved_degree_min": 47.89055500488399,
+  "aggregate_exposure_reduction_percent": 8.78441285297689,
+  "total_travel_time_change_seconds": 39.83272249780305,
+  "trips": [
+    {
+      "pedestrian_id": 1,
+      "origin": "Salvatori Computer Science Center",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 150.05356769057812,
+      "minimum_exposure_degree_min": 131.95535233986914,
+      "exposure_saved_degree_min": 18.098215350708983,
+      "exposure_reduction_percent": 12.06116964045059,
+      "travel_time_change_seconds": -12.765247953482344,
+      "distance_change_m": 10.12865286512465,
+      "unsafe_time_change_seconds": -336.837919528592
+    },
+    {
+      "pedestrian_id": 2,
+      "origin": "Hughes Aircraft Electrical Engineering Center",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 138.02212464507693,
+      "minimum_exposure_degree_min": 127.31001149174253,
+      "exposure_saved_degree_min": 10.7121131533344,
+      "exposure_reduction_percent": 7.76115653985224,
+      "travel_time_change_seconds": 11.23202260735934,
+      "distance_change_m": 43.724831650303145,
+      "unsafe_time_change_seconds": -279.6764132358422
+    },
+    {
+      "pedestrian_id": 3,
+      "origin": "Olin Hall of Engineering",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 122.36889285407587,
+      "minimum_exposure_degree_min": 112.82877960365559,
+      "exposure_saved_degree_min": 9.540113250420276,
+      "exposure_reduction_percent": 7.796191522135288,
+      "travel_time_change_seconds": 20.68297392196314,
+      "distance_change_m": 42.956163490748395,
+      "unsafe_time_change_seconds": -182.09001440249787
+    },
+    {
+      "pedestrian_id": 4,
+      "origin": "Ronald Tutor Hall",
+      "destination": "Engemann Student Health Center",
+      "shortest_exposure_degree_min": 134.7319201319046,
+      "minimum_exposure_degree_min": 125.1918068814843,
+      "exposure_saved_degree_min": 9.54011325042029,
+      "exposure_reduction_percent": 7.080811467008245,
+      "travel_time_change_seconds": 20.682973921962912,
+      "distance_change_m": 42.956163490748054,
+      "unsafe_time_change_seconds": -182.09001440249787
+    }
+  ]
+}

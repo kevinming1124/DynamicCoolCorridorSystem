@@ -2,14 +2,23 @@
 
 Owner: Aman. Built from ``models/_template`` following the team workflow.
 
-For one time of day and one weather scenario, this model writes five
+For one time of day and one weather scenario, this model writes seven
 properties onto every edge of the campus graph:
 
-    air_temp_f            air temperature after any misting cooling (F)
-    humidity_pct          relative humidity after any misting increase (%)
-    solar_radiation_wm2   open-sky sunlight at this time (W/m2)
-    shade_pct             share of the path in shade right now (%)
-    mist_cooling_f        cooling from nearby misters that are on (F)
+    air_temp_f              air temperature after any misting cooling (F)
+    humidity_pct            relative humidity after any misting increase (%)
+    solar_radiation_wm2     open-sky sunlight at this time (W/m2)
+    shade_pct               share of the path in shade right now (%)
+    mist_cooling_f          cooling from nearby misters that are on (F)
+    uncooled_air_temp_f     air temperature as if no mister were on (F)
+    uncooled_humidity_pct   relative humidity as if no mister were on (%)
+    local_temp_offset_f     this walkway's fixed offset from surface and
+                            surroundings, already included in both air temps (F)
+
+A mister cools an edge by its full strength times the share of the edge
+inside its circle. The pipeline first cuts walkways at the circle boundaries
+(``utils.graph.mist_zones``), so only the covered piece is cooled; see
+``_mist_cooling_for``.
 
 Inputs come from these places, so other models never call anything special:
 
@@ -34,6 +43,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Mapping
 
+from utils.graph.mist_zones import expand_split_ids, parent_edge_id
 from utils import (
     CampusGraph,
     DynamicPropertyValue,
@@ -50,6 +60,8 @@ PROJECT_ROOT = Path(__file__).parents[2]
 DEFAULT_CONFIG_PATH = Path(__file__).with_name("config.json")
 DEFAULT_DATASET_PATH = PROJECT_ROOT / "dataset" / "usc_osm_trimmed"
 MODEL_DIR = Path(__file__).parent
+
+MIN_COVERAGE_RATIO = 1e-9
 
 REQUIRED_SCENARIO_FIELDS = (
     "temp_low_f",
@@ -168,6 +180,8 @@ class EnvironmentModel:
         self.shade_profiles = self._load_shade_profiles()
         self._dataset_schedules: dict[Path, dict[str, Any] | None] = {}
         self._dataset_walkways: dict[Path, list[list[str]]] = {}
+        self._dataset_surroundings: dict[Path, dict[str, dict[str, Any]] | None] = {}
+        self.local_rules = self._load_local_rules()
         self._state: dict[str, Any] = {}
 
     @classmethod
@@ -240,6 +254,14 @@ class EnvironmentModel:
                 "base_humidity_pct": self._state["base_humidity_pct"],
                 "mist_range_m": self._parameter("mist_range_m"),
                 "mist_humidity_increase_pct": self._parameter("mist_humidity_increase_pct"),
+                "mist_cooling_rule": "strongest active mister's full cooling times the "
+                                     "covered share of the edge",
+                "local_offset_source": self._state["local_offset_source"],
+                "local_offset_f": {
+                    "min": min(self._state["local_offsets"].values(), default=0.0),
+                    "max": max(self._state["local_offsets"].values(), default=0.0),
+                    "nonzero_edges": sum(v != 0 for v in self._state["local_offsets"].values()),
+                },
             },
         )
 
@@ -257,6 +279,8 @@ class EnvironmentModel:
         state = self._state
         shade = self._shade_for(edge.edge_id)
         mist_cooling = self._mist_cooling_for(edge, graph)
+        local_offset = state["local_offsets"].get(edge.edge_id, 0.0)
+        local_air_temp = state["base_air_temp_f"] + local_offset
 
         humidity = state["base_humidity_pct"]
         if mist_cooling > 0 and state["max_mist_reduction_f"] > 0:
@@ -265,11 +289,14 @@ class EnvironmentModel:
         humidity = min(100.0, max(0.0, humidity))
 
         return {
-            "air_temp_f": round(state["base_air_temp_f"] - mist_cooling, 2),
+            "air_temp_f": round(local_air_temp - mist_cooling, 2),
             "humidity_pct": round(humidity, 2),
             "solar_radiation_wm2": round(state["solar_radiation_wm2"], 2),
             "shade_pct": round(shade, 2),
             "mist_cooling_f": round(mist_cooling, 2),
+            "uncooled_air_temp_f": round(local_air_temp, 2),
+            "uncooled_humidity_pct": round(state["base_humidity_pct"], 2),
+            "local_temp_offset_f": round(local_offset, 2),
         }
 
     # ------------------------------------------------------------------
@@ -325,7 +352,7 @@ class EnvironmentModel:
         scheduled_edges = set(schedule["edges"]) if schedule else set()
         auto_edges = [
             edge for edge in model_input.graph.edges
-            if edge.edge_id not in scheduled_edges
+            if parent_edge_id(edge.edge_id) not in scheduled_edges
         ]
 
         self._state = {
@@ -348,11 +375,15 @@ class EnvironmentModel:
             "auto_profiles": _auto_shade_profiles(
                 model_input.graph, auto_edges,
                 self._parameter("auto_shade_axis_ratio"),
-                self._walkway_segments(context.get("dataset_dir")),
+                [expand_split_ids(group, model_input.graph)
+                 for group in self._walkway_segments(context.get("dataset_dir"))],
             ),
             "scheduled_shade_edges": 0,
             "auto_shade_edges": 0,
         }
+        offsets, offset_source = self._local_offsets(model_input.graph, context.get("dataset_dir"))
+        self._state["local_offsets"] = offsets
+        self._state["local_offset_source"] = offset_source
 
     def _shade_for(self, edge_id: str) -> float:
         """Shade percent for this edge right now.
@@ -363,9 +394,10 @@ class EnvironmentModel:
         """
         state = self._state
         schedule = state["shade_schedule"]
-        if schedule and edge_id in schedule["edges"]:
+        scheduled_id = parent_edge_id(edge_id)  # cut pieces share their walkway's entry
+        if schedule and scheduled_id in schedule["edges"]:
             state["scheduled_shade_edges"] += 1
-            profile = schedule["profiles"][schedule["edges"][edge_id]]
+            profile = schedule["profiles"][schedule["edges"][scheduled_id]]
             return float(profile[state["schedule_slot"]])
 
         state["auto_shade_edges"] += 1
@@ -373,24 +405,30 @@ class EnvironmentModel:
         return float(profile[_latest_slot(list(profile), state["hour"])])
 
     def _mist_cooling_for(self, edge: GraphEdge, graph: CampusGraph) -> float:
-        """Length-averaged cooling from active circular misting zones.
+        """Cooling from active misters on the covered share of this edge.
 
-        Each mister supplies full cooling inside its radius and zero outside.
-        Contributions retain the existing strongest-mister cap.
+        Each mister gives ``max_heat_reduction_f * covered share``. After the
+        pipeline cuts walkways at circle boundaries, an edge is either fully
+        inside (full cooling) or fully outside (none). An uncut edge that is
+        only partly covered gets the length-weighted average. When several
+        misters cover an edge, the strongest contribution counts; misters do
+        not stack.
         """
         if not self._state["misters_on"]:
             return 0.0
         start = graph.nodes[edge.from_node]
         end = graph.nodes[edge.to_node]
         mist_range = self._parameter("mist_range_m")
-        total = 0.0
-        for mister in self._state["misters_on"]:
-            coverage = _segment_circle_coverage_ratio(
-                mister.x_m, mister.y_m, mist_range,
-                start.x_m, start.y_m, end.x_m, end.y_m
-            )
-            total += (mister.max_heat_reduction_f or 0.0) * coverage
-        return min(total, self._state["max_mist_reduction_f"])
+        return max(
+            (
+                (mister.max_heat_reduction_f or 0.0) * _segment_circle_coverage_ratio(
+                    mister.x_m, mister.y_m, mist_range,
+                    start.x_m, start.y_m, end.x_m, end.y_m
+                )
+                for mister in self._state["misters_on"]
+            ),
+            default=0.0,
+        )
 
     def _load_scenarios(self) -> dict[str, dict[str, float]]:
         name = self.config.metadata.get("scenarios_file", "scenarios.json")
@@ -464,6 +502,88 @@ class EnvironmentModel:
                 groups = [record["pipeline_edges"] for record in source["source_edges"]]
             self._dataset_walkways[directory] = groups
         return self._dataset_walkways[directory]
+
+    # ------------------------------------------------------------------
+    # Local temperature offsets (surface and surroundings)
+    # ------------------------------------------------------------------
+    def _load_local_rules(self) -> dict[str, Any]:
+        """Validate the surface and nearby-feature offset rules in config."""
+        rules = self.config.metadata.get("local_temperature")
+        if rules is None:
+            return {"surface_offsets_f": {}, "nearby_rules": [],
+                    "min_offset_f": 0.0, "max_offset_f": 0.0}
+
+        def number(value, name):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) \
+                    or not math.isfinite(value):
+                raise ValueError(f"local_temperature: '{name}' must be a finite number")
+            return float(value)
+
+        surface = {str(k): number(v, f"surface_offsets_f.{k}")
+                   for k, v in rules.get("surface_offsets_f", {}).items()}
+        nearby = []
+        for rule in rules.get("nearby_rules", []):
+            if not isinstance(rule, dict) or not isinstance(rule.get("feature"), str):
+                raise ValueError("local_temperature: each nearby rule needs a 'feature' name")
+            has_within, has_beyond = "within_m" in rule, "beyond_m" in rule
+            if has_within == has_beyond:
+                raise ValueError(f"local_temperature: rule '{rule.get('name', rule['feature'])}' "
+                                 "needs exactly one of 'within_m' or 'beyond_m'")
+            nearby.append({
+                "name": str(rule.get("name", rule["feature"])),
+                "feature": rule["feature"],
+                "mode": "within" if has_within else "beyond",
+                "distance_m": number(rule["within_m" if has_within else "beyond_m"], "distance"),
+                "offset_f": number(rule.get("offset_f"), "offset_f"),
+            })
+        low = number(rules.get("min_offset_f", -3.0), "min_offset_f")
+        high = number(rules.get("max_offset_f", 3.0), "max_offset_f")
+        if low > high:
+            raise ValueError("local_temperature: 'min_offset_f' cannot exceed 'max_offset_f'")
+        return {"surface_offsets_f": surface, "nearby_rules": nearby,
+                "min_offset_f": low, "max_offset_f": high}
+
+    def local_offset_for(self, record: Mapping[str, Any]) -> float:
+        """Offset (F) for one walkway's surroundings record, clamped to limits."""
+        rules = self.local_rules
+        offset = rules["surface_offsets_f"].get(record.get("surface", "unmatched"), 0.0)
+        for rule in rules["nearby_rules"]:
+            distance = record.get(rule["feature"])
+            if rule["mode"] == "within":
+                applies = distance is not None and distance <= rule["distance_m"]
+            else:  # no such feature recorded nearby counts as far away
+                applies = distance is None or distance > rule["distance_m"]
+            if applies:
+                offset += rule["offset_f"]
+        return min(rules["max_offset_f"], max(rules["min_offset_f"], offset))
+
+    def _local_offsets(self, graph: CampusGraph, dataset_dir: Any) -> tuple[dict[str, float], str]:
+        """Per-edge offsets; cut mist-zone pieces use their walkway's record."""
+        surroundings = self._dataset_surroundings_for(dataset_dir)
+        if surroundings is None:
+            return {}, "none (dataset has no surroundings file)"
+        offsets = {}
+        for edge in graph.edges:
+            record = surroundings.get(parent_edge_id(edge.edge_id))
+            offsets[edge.edge_id] = self.local_offset_for(record) if record is not None else 0.0
+        return offsets, "dataset surroundings file"
+
+    def _dataset_surroundings_for(self, dataset_dir: Any) -> dict[str, dict[str, Any]] | None:
+        """The surroundings file named in <dataset_dir>/dataset.json, cached."""
+        if not dataset_dir:
+            return None
+        directory = Path(dataset_dir).resolve()
+        if directory not in self._dataset_surroundings:
+            manifest = json.loads((directory / "dataset.json").read_text(encoding="utf-8"))
+            filename = manifest.get("files", {}).get("surroundings")
+            records = None
+            if filename:
+                raw = json.loads((directory / filename).read_text(encoding="utf-8"))
+                records = raw.get("edges")
+                if not isinstance(records, dict):
+                    raise ValueError(f"{directory / filename}: 'edges' must be an object")
+            self._dataset_surroundings[directory] = records
+        return self._dataset_surroundings[directory]
 
     def _load_shade_profiles(self) -> dict[str, dict[str, float]]:
         """Dataset-independent shade curves used for automatic shade."""
@@ -750,7 +870,10 @@ def _segment_circle_coverage_ratio(
     half_chord = math.sqrt(half_chord_squared)
     covered = max(0.0, min(length, projection + half_chord)
                   - max(0.0, projection - half_chord))
-    return min(1.0, covered / length)
+    ratio = min(1.0, covered / length)
+    # A piece cut exactly at the circle boundary can show a rounding-error
+    # sliver of coverage; treat it as outside.
+    return 0.0 if ratio < MIN_COVERAGE_RATIO else ratio
 
 
 def _parse_arguments():
@@ -808,9 +931,12 @@ def _summary(output: ModelOutput) -> str:
 if __name__ == "__main__":
     arguments = _parse_arguments()
     model = EnvironmentModel.from_config()
+    from utils.graph.mist_zones import split_edges_at_mist_zones
+
     graph = _graph_with_misters_on(
         load_campus_graph(arguments.dataset), arguments.mister_on
     )
+    graph, _ = split_edges_at_mist_zones(graph, model.config.parameters["mist_range_m"])
     context = {"dataset_dir": str(arguments.dataset)}
     if arguments.scenario:
         context["scenario"] = arguments.scenario

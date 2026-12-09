@@ -9,14 +9,16 @@ from pathlib import Path
 
 from utils import ModelInput, ModelOutput
 from .actuators import audit_actuators
-from .checks import CODES, FAIL, INCONCLUSIVE, NA, PASS, RouteNetwork, aggregate, audit_route, number
+from .checks import (CODES, FAIL, INCONCLUSIVE, NA, PASS, POLICY_VIOLATION_MESSAGE, RouteNetwork,
+                     aggregate, audit_route, number)
 from .strel_adapter import RouteSafetyMonitor
 
 DEFAULT_CONFIG_PATH = Path(__file__).with_name("config.json")
 OUTPUTS = ("verification_route_selection_valid", "verification_bounded_arrival_valid",
            "verification_fallback_valid", "verification_actuator_response_valid",
            "verification_overall_valid")
-INPUTS = ("utci_c", "unsafe_heat", "heat_exposure_rate", "air_temp_f", "humidity_pct", "mist_cooling_f")
+INPUTS = ("utci_c", "unsafe_heat", "heat_exposure_rate", "air_temp_f", "humidity_pct", "mist_cooling_f",
+          "uncooled_air_temp_f", "uncooled_humidity_pct", "local_temp_offset_f")
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,7 @@ class VerificationModel:
         self.route_monitor = route_monitor
         self.round_number = 0
         self.history = []
+        self.departure_budgets = {}
 
     @classmethod
     def from_config(cls, path=DEFAULT_CONFIG_PATH):
@@ -102,6 +105,13 @@ class VerificationModel:
         heat = evidence(reports, "unsafe_utci_c")
         movement = evidence(reports, "pedestrian_state")
         routing = evidence(reports, "pending_trip_ids")
+        strategy = context.get("routing_strategy", routing.get("routing_strategy", "safe_first"))
+        if strategy not in ("minimum_exposure", "safe_first", "shortest_distance"):
+            raise ValueError("Unknown routing strategy for verification")
+        if routing.get("routing_strategy", strategy) != strategy:
+            raise ValueError("Routing diagnostics disagree with the requested strategy")
+        ratio = number(context.get("maximum_arrival_ratio", routing.get(
+            "maximum_arrival_ratio", self.config.maximum_arrival_ratio)), "maximum_arrival_ratio", minimum=1)
         before = context.get("pedestrian_before_movement")
         after = movement["pedestrian_state"]
         validate_snapshot(before, "before_movement")
@@ -127,12 +137,46 @@ class VerificationModel:
                 raise ValueError(f"{edge.edge_id}: blocked must be numeric 0 or 1")
         network = RouteNetwork(graph)
         plans = {p["pedestrian_id"]: p for p in routing["all_assigned_routes"]}
+        if strategy == "minimum_exposure":
+            before_by_id = {p["pedestrian_id"]: p for p in before["pedestrians"]}
+            for pid, plan in plans.items():
+                budget = number(plan.get("time_budget_s"), "time_budget_s", minimum=0)
+                reference_time = number(plan.get("fastest_minutes"), "fastest_minutes", minimum=0) * 60
+                if not math.isclose(budget, ratio * reference_time, abs_tol=tolerance):
+                    raise ValueError("Departure budget disagrees with the fastest reference and ratio")
+                if pid in self.departure_budgets and not math.isclose(
+                        self.departure_budgets[pid], budget, abs_tol=tolerance):
+                    raise ValueError("Departure-time budget changed during the trip")
+                person = before_by_id.get(pid)
+                if person and person["total_travel_time_sec"] + person["total_wait_time_sec"] == 0:
+                    path = network.search(person["origin"], plan["destination_nodes"],
+                                          person["walking_speed_mps"], mode="time")
+                    actual = sum(segment.duration_s for segment in path) if path is not None else math.inf
+                    if not math.isclose(actual, reference_time, abs_tol=tolerance):
+                        raise ValueError("Departure fastest-time evidence disagrees with independent search")
+                self.departure_budgets[pid] = budget
         phases = {}
         for phase, snapshot in (("before_movement", before), ("remaining_routes", after)):
             phases[phase] = [audit_route(
-                network, person, self.route_monitor, self.config.maximum_arrival_ratio, tolerance,
-                plans.get(person["pedestrian_id"], {}).get("destination_nodes"))
+                network, person, self.route_monitor, ratio, tolerance,
+                plans.get(person["pedestrian_id"], {}).get("destination_nodes"), strategy=strategy,
+                time_budget_s=self.departure_budgets.get(person["pedestrian_id"]))
                 for person in snapshot["pedestrians"]]
+        # A post-movement policy miss lies beyond the committed prefix, so it is
+        # not yet walked: Routing replans it before the next movement, and the
+        # next round's before-movement audit enforces that replan.
+        replan_required = []
+        for record in phases["remaining_routes"]:
+            if record.get("route_policy_outcome") != "POLICY_VIOLATION" or any(
+                    "inaccessible or blocked" in v for v in record["violations"]):
+                continue
+            record["violations"] = [v for v in record["violations"] if v != POLICY_VIOLATION_MESSAGE]
+            record.update(route_policy_outcome="REPLAN_REQUIRED", route_selection_status=NA,
+                          fallback_status=NA if record["fallback_status"] == FAIL else record["fallback_status"],
+                          replan_note="Not yet walked; Routing must replan before the next movement, "
+                                      "enforced by the next round's before-movement audit")
+            record["status"] = aggregate([record["bounded_arrival_status"]])
+            replan_required.append(record["pedestrian_id"])
         pending = []
         for request in routing["pending_requests"]:
             path = network.search(request["origin_node"], request["destination_nodes"],
@@ -149,7 +193,7 @@ class VerificationModel:
         status = aggregate((selection_status, arrival_status, actuators["status"]))
         round_number = self.round_number + 1
         # Keep compact history so later arrivals cannot erase earlier violations.
-        summary = {"round": round_number, "status": status,
+        summary = {"round": round_number, "status": status, "replan_required_ids": replan_required,
                    "route_selection_status": selection_status, "bounded_arrival_status": arrival_status,
                    "actuator_response_status": actuators["status"],
                    "route_audit_counts": dict(Counter(r["status"] for r in records)),
@@ -162,8 +206,9 @@ class VerificationModel:
                  "fallback_status": fallback_status, "mode": "audit_only",
                  "conditions": "current_round_snapshot", "unsafe_utci_c": threshold,
                  "heat_safety_source": "Heat Exposure unsafe_heat (UTCI >= threshold before rounding)",
-                 "maximum_arrival_ratio": self.config.maximum_arrival_ratio,
-                 "arrival_bound_affects_route_selection": False,
+                 "routing_strategy": strategy,
+                 "maximum_arrival_ratio": ratio,
+                 "arrival_bound_affects_route_selection": strategy == "minimum_exposure",
                  "fallback_heat_ceiling_enforced": False,
                  "waiting_exposure_assumption": "outgoing edge current heat_exposure_rate",
                  "before_movement": phases["before_movement"],
@@ -171,9 +216,11 @@ class VerificationModel:
                  "already_at_destination_ids": routing["already_at_destination_ids"],
                  "actuator_response": actuators, "round_history": history,
                  "engines": {"selected_route_safety": "moonlight_strel",
+                             "minimum_exposure": "independent exact exposure/time Pareto-label search under a fixed departure budget",
                              "safe_route_existence": "safe-subgraph Dijkstra",
-                             "fallback": "minimax Dijkstra then additive exposure/time Dijkstra",
-                             "arrival": "directional time Dijkstra; same committed prefix and countdown"}}
+                             "fallback": "additive exposure/time Dijkstra; ranking cumulative "
+                                         "exposure, then hottest segment, then travel time",
+                             "arrival": "fixed departure budget for minimum_exposure; remaining-time ratio for legacy policies; same committed prefix/countdown"}}
         statuses = (selection_status, arrival_status, fallback_status, actuators["status"], status)
         values = {name: {edge.edge_id: CODES[result] for edge in graph.edges}
                   for name, result in zip(OUTPUTS, statuses)}

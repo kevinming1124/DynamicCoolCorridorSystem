@@ -1,0 +1,33 @@
+{
+  "selection_note": "Selected examples ranked using the same model; not an unbiased campus benefit estimate.",
+  "pedestrians": [
+    {
+      "pedestrian_id": 1,
+      "origin": "Salvatori Computer Science Center",
+      "destination": "Engemann Student Health Center",
+      "walking_speed_mps": 1.4,
+      "preference": 0.0
+    },
+    {
+      "pedestrian_id": 2,
+      "origin": "Hughes Aircraft Electrical Engineering Center",
+      "destination": "Engemann Student Health Center",
+      "walking_speed_mps": 1.4,
+      "preference": 0.0
+    },
+    {
+      "pedestrian_id": 3,
+      "origin": "Olin Hall of Engineering",
+      "destination": "Engemann Student Health Center",
+      "walking_speed_mps": 1.4,
+      "preference": 0.0
+    },
+    {
+      "pedestrian_id": 4,
+      "origin": "Ronald Tutor Hall",
+      "destination": "Engemann Student Health Center",
+      "walking_speed_mps": 1.4,
+      "preference": 0.0
+    }
+  ]
+}

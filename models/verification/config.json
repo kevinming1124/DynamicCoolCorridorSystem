@@ -1,6 +1,6 @@
 {
   "model_name": "requirements_verification",
-  "description": "Audit current-condition safe-first routing, coolest fallback, independent arrival bound, and implemented actuator response.",
+  "description": "Audit the declared route objective: time-constrained minimum exposure, optional safety-first or shortest distance; preserve heat-safety reporting and actuator checks.",
   "enabled": true,
   "property_target": "edge",
   "output_properties": [
@@ -11,7 +11,8 @@
     "verification_overall_valid"
   ],
   "input_properties": [
-    "utci_c", "unsafe_heat", "heat_exposure_rate", "air_temp_f", "humidity_pct", "mist_cooling_f"
+    "utci_c", "unsafe_heat", "heat_exposure_rate", "air_temp_f", "humidity_pct", "mist_cooling_f",
+    "uncooled_air_temp_f", "uncooled_humidity_pct", "local_temp_offset_f"
   ],
   "parameters": {
     "maximum_arrival_ratio": 2.5,

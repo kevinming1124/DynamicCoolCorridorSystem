@@ -11,14 +11,33 @@ All route assessments use the current round's heat and signal settings.
 
 ## Route policy
 
-For each pedestrian's remaining journey:
+For the default `minimum_exposure` strategy, independently minimize total
+walking-plus-waiting exposure, then time, under the fixed departure-time budget.
+The budget is the configured ratio (2.5 by default) times the fastest initial
+trip. The initial fastest time is checked independently; elapsed walking and
+waiting consume the same budget across all rounds. Exact exposure/time
+Pareto-label search verifies constrained optimality, retaining warmer/faster
+prefixes that may be needed to meet the deadline. If the budget becomes
+infeasible, selection must use the fastest remaining route and the arrival
+bound fails explicitly. The budget is never silently relaxed.
+
+`shortest_distance` is independently checked against minimum walking distance,
+ignoring waiting and heat for selection. `selected_route_safe` is still reported
+by MoonLight/STREL for all strategies, but does not reject minimum-exposure or
+distance-only selection merely because the route crosses a heat threshold.
+Actuator, movement and evidence checks remain active.
+
+The following rules apply only to the optional legacy `safe_first` strategy:
 
 1. If any accessible, unblocked safe route exists, the selected route must be safe.
    Safety uses Heat Exposure's authoritative `unsafe_heat` flag (currently UTCI
    >= 38 C is unsafe). That flag is calculated before UTCI is rounded for output.
 2. If none exists, the selected available route must minimize, in order:
-   maximum `heat_exposure_rate`, time-weighted cumulative exposure, travel time.
-   There is no heat ceiling excluding the coolest fallback. A correct fallback
+   time-weighted cumulative exposure, maximum `heat_exposure_rate` (hottest
+   segment), travel time. Values within `comparison_tolerance` count as ties.
+   Total exposure comes first because it is what a pedestrian accumulates; a
+   route whose hottest segment is slightly cooler but that adds exposure
+   overall is not the coolest. There is no heat ceiling excluding the coolest fallback. A correct fallback
    can pass route selection while its `selected_route_safe` result is false.
 3. Independently, remaining journey time must not exceed 2.5 times the fastest
    available remaining journey. The reference ignores heat safety. This bound
@@ -48,7 +67,7 @@ Missing or malformed required evidence raises an explicit input error.
 | Producer | Required evidence |
 | --- | --- |
 | Heat Exposure | Complete edge `utci_c`, `unsafe_heat`, `heat_exposure_rate`; diagnostic `unsafe_utci_c`, `reference_utci_c` |
-| Environment | Complete edge `air_temp_f`, `humidity_pct`, `mist_cooling_f`; diagnostics `base_air_temp_f`, `base_humidity_pct`, `mist_range_m`, `mist_humidity_increase_pct` |
+| Environment | Complete edge `air_temp_f`, `humidity_pct`, `mist_cooling_f`, `uncooled_air_temp_f`, `uncooled_humidity_pct`, `local_temp_offset_f`; diagnostics `base_air_temp_f`, `base_humidity_pct`, `mist_range_m`, `mist_humidity_increase_pct` |
 | Routing | `all_assigned_routes` including destination entrances, `pending_requests` with resolved endpoints and speed, `pending_trip_ids`, `already_at_destination_ids`; optional numeric edge `blocked` |
 | Pedestrian | Before/after snapshots with routes, progress, speeds, states, walking/wait totals, countdowns and sampled departures; requested timestep |
 
@@ -68,16 +87,19 @@ current safe/unsafe flags, preventing another safe campus path from hiding an
 unsafe selected segment. It caches the compiled monitor and uses MoonLight
 0.3.1's numeric Java entry point to avoid full signal/graph console dumps.
 
-Python uses safe-subgraph Dijkstra for safe-route existence, time Dijkstra for
-the independent arrival reference, then minimax Dijkstra followed by additive
-exposure/time Dijkstra for the fallback.
+Python uses an independent exact constrained exposure/time search for the new
+default, safe-subgraph Dijkstra for safe-route existence, time Dijkstra for
+the independent arrival reference, and additive exposure/time Dijkstra for the
+fallback; the hottest segment only breaks exact exposure ties.
 
 Actuator verification checks the effects actually implemented:
 
-- Misting: on/off state, segment-circle covered-length fraction, configured
-  influence radius, coverage-scaled cooling without distance decay,
-  additive contributions capped by the strongest active mister, rounded
-  cooling and air temperature, and the implemented humidity increase/clamp.
+- Misting: on/off state, each segment's covered share of each circle within the
+  configured radius, cooling equal to full strength times that share (1 inside
+  the pre-cut pieces, 0 outside) with the strongest mister counting and no
+  stacking or distance decay, rounded cooling and air temperature, the
+  implemented humidity increase/clamp, and uncooled air temperature equal to the
+  base weather plus the walkway's local offset (humidity equal to the base).
 - Signals: operating bounds and independent before/after movement accounting.
   Waits apply at controlled departures; co-located signals use their maximum.
   Existing countdowns are retained across command changes. Walking, waiting,
@@ -121,8 +143,19 @@ individual check statuses for scope. Prior failed rounds remain visible in
 and `signal_wait_consumed_sec` for existing consumers.
 
 Debug output is `round_001/06_requirements_verification.json` after the existing
-routing and movement files. The router's comfort-weighted cost can select routes
-that fail the audited policy.
+routing and movement files. Routing applies the same policy itself, so failures
+point to a router bug or a policy disagreement worth inspecting.
+
+### Replanning after movement
+
+The post-movement audit can find a remaining route that no longer follows the
+policy because the pedestrian's position changed (for example, a safe route
+becomes available once an unavoidable hot segment is behind them). Such a miss
+lies beyond the committed current edge, so it has not been walked yet. It is
+reported as `REPLAN_REQUIRED` (route selection not applicable, listed in
+`replan_required_ids`) rather than a failure. Routing replans before the next
+movement, and the next round's before-movement audit enforces it. A replan
+required in the final round is reported but cannot be enforced.
 
 ## Run and validate
 

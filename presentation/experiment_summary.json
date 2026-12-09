@@ -1,0 +1,32 @@
+[
+  {
+    "experiment": "Zero versus ten controlled misters",
+    "completed_pairs": 10,
+    "baseline_exposure_degree_min": 870.9533346824146,
+    "comparison_exposure_degree_min": 837.8631844297062,
+    "exposure_saved_degree_min": 33.09015025270844,
+    "exposure_reduction_percent": 3.799302320229874,
+    "total_travel_time_change_seconds": -9.593518198012106,
+    "baseline_unsafe_person_seconds": 458.5807432975561,
+    "comparison_unsafe_person_seconds": 405.401267410859,
+    "audit": {
+      "without": "PASS",
+      "with": "PASS"
+    }
+  },
+  {
+    "experiment": "Shortest distance versus minimum exposure",
+    "completed_pairs": 10,
+    "baseline_exposure_degree_min": 838.4082587265927,
+    "comparison_exposure_degree_min": 837.8631844297062,
+    "exposure_saved_degree_min": 0.5450742968865825,
+    "exposure_reduction_percent": 0.06501299232362795,
+    "total_travel_time_change_seconds": 3.8092046391673193,
+    "baseline_unsafe_person_seconds": 405.401267410859,
+    "comparison_unsafe_person_seconds": 405.401267410859,
+    "audit": {
+      "shortest": "PASS",
+      "cooled": "PASS"
+    }
+  }
+]

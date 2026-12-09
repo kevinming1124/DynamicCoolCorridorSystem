@@ -12,6 +12,7 @@ Pedestrian attributes and states are defined in agent.py.
 """
 
 import math
+from collections.abc import Callable
 
 from utils.graph.graph import CampusGraph
 from utils.graph.entities import GraphEdge
@@ -135,7 +136,8 @@ def signal_delay(graph: CampusGraph, node: str, edge_id: str) -> tuple[float, tu
     return max((wait for _, wait in waits), default=0.0), tuple(sorted(s for s, _ in waits))
 
 
-def move_pedestrian(pedestrian: Pedestrian, graph: CampusGraph, dt: float) -> None:
+def move_pedestrian(pedestrian: Pedestrian, graph: CampusGraph, dt: float, *,
+                    on_interval: Callable[[GraphEdge, float], None] | None = None) -> None:
     """Spend dt on signal waiting and walking, stopping at arrival.
 
     Wait once per controlled departure, including a signal at the origin. No
@@ -143,6 +145,9 @@ def move_pedestrian(pedestrian: Pedestrian, graph: CampusGraph, dt: float) -> No
     reached; subsequent controller changes do not restart an active countdown.
     Generic WAITING agents retain their previous behavior. Travel time remains
     walking time; total_wait_time_sec records actual signal delay consumed.
+    Optional on_interval(edge, seconds) observes each consumed walking or waiting
+    interval, using the outgoing edge for signal waits. No time after arrival
+    is reported. Observers must not mutate the graph or pedestrian.
     """
     if isinstance(dt, bool) or not isinstance(dt, (int, float)) or not math.isfinite(dt) or dt < 0:
         raise ValueError("Timestep must be finite and nonnegative")
@@ -180,6 +185,8 @@ def move_pedestrian(pedestrian: Pedestrian, graph: CampusGraph, dt: float) -> No
                 pedestrian.state = PedestrianState.WAITING
         if pedestrian.signal_wait_remaining_sec > 0:
             waited = min(remaining, pedestrian.signal_wait_remaining_sec)
+            if on_interval is not None and waited > 0:
+                on_interval(edges[index], waited)
             pedestrian.signal_wait_remaining_sec -= waited
             pedestrian.total_wait_time_sec += waited
             remaining -= waited
@@ -192,9 +199,13 @@ def move_pedestrian(pedestrian: Pedestrian, graph: CampusGraph, dt: float) -> No
         distance_left = edges[index].distance_m - pedestrian.position_m
         walking_time = distance_left / pedestrian.walking_speed_mps
         if remaining < walking_time:
+            if on_interval is not None:
+                on_interval(edges[index], remaining)
             pedestrian.position_m += pedestrian.walking_speed_mps * remaining
             pedestrian.total_travel_time_sec += remaining
             break
+        if on_interval is not None and walking_time > 0:
+            on_interval(edges[index], walking_time)
         remaining -= walking_time
         pedestrian.total_travel_time_sec += walking_time
         pedestrian.current_edge_index += 1

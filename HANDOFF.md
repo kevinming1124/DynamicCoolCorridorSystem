@@ -5,6 +5,12 @@ It describes the current implementation and how to extend the project.
 
 ## Current state
 
+- Opt-in `--routing-strategy shortest_distance` provides a distance-only baseline;
+  the default is now `minimum_exposure`; `safe_first` remains an option. Generate
+  `6_shortest_vs_cooled.gif` with `python tools/compare_misting.py --mode routes`:
+  both runs use the same misters and differ only in routing strategy. CSV/JSON
+  include physical distance, exposure, travel time and initial route assignments.
+
 - Python version: 3.12
 - Java version: 21 or newer, with `JAVA_HOME` configured
 - Third-party dependencies: `pythermalcomfort`, `MoonLight 0.3.1` and its transitive dependencies
@@ -12,12 +18,14 @@ It describes the current implementation and how to extend the project.
 - Initialization: Environment -> Heat Exposure, once per simulation
 - Round stages: Control -> Environment -> Heat Exposure -> Routing -> Pedestrian -> Verification (`--rounds`, default 1)
 - One persistent simulator and routingc stage; trip requests via `--trips` or legacy `--routes` endpoints
-- Pedestrian timestep: `--pedestrian-dt`, default one second per round
-- Environment time and scenario stay fixed; pedestrian elapsed seconds advance separately
+- Pedestrian timestep: `--pedestrian-dt`, default one second per round (60 s with `--time-range`)
+- Clock: `--time` holds environment time fixed (default 12:00). `--time-range [HH:MM-HH:MM]` (default 08:00-17:00) advances the clock by the timestep each round and refreshes Environment every `--env-update-min` minutes (default 30); `main.build_time_schedule` gives each round's time. The scenario stays fixed in both modes.
 - Each round receives the previous round's graph
-- Default dataset: `usc_osm_trimmed` (real OSM geometry, assumed simulation inputs); legacy datasets remain available
+- Dataset: only `usc_osm_trimmed` (real OSM geometry, assumed simulation inputs) is run and tested; `campus_50` and `tiny_campus_block` are kept for reference only
 - Optional `--misting-count 0|4|6|10` loads nested USC placements from `misting_scenarios.json` without copying the map; omission retains original actuators. Every stage records the explicit selection in `diagnostics.misting_scenario`.
-- Misting uses a 10 m radius and covered-length fraction times full cooling, without distance decay. Scenario startup validates anchors and rejects touching/overlapping circles.
+- Misting uses a 10 m radius. `main.load_simulation_graph` cuts walkways at every mister's circle (`utils/graph/mist_zones.py`), so only the inside piece gets the full 10.8 F; the rest gets none. No stacking or distance decay. Environment also outputs uncooled air temperature and humidity, Heat Exposure turns them into `uncooled_utci_c`, and Control switches misters on at 35 C and off below 33 C of that uncooled UTCI. Scenario startup validates anchors and rejects touching/overlapping circles.
+- Local temperature: Environment adds a fixed -3..+3 F offset per walkway from OSM surface and nearby trees, green areas, parking, major roads, fountains and open plazas (`surroundings.json`, rules in `models/environment/config.json`)
+- Animations: `tools/make_animations.py` (optional matplotlib/Pillow in `tools/requirements.txt`) renders six GIFs into `docs/animations/` using `run_simulation(on_round=...)`. `comparison` runs identical trips with/without misting; `route-comparison` compares shortest-distance and cooling-aware routing with the same misters. `tools/compare_misting.py` exposes settings and writes accumulated exposure/travel-time CSV, JSON and PNG alongside each paired GIF. Exposure observes exact movement intervals (including signal waits), stops at arrival, and verifies replay agrees with actual movement.
 - Coordinates: local `x_m` and `y_m` values in meters
 - Automated model and graph utility tests live under `tests/`; see `tests/README.md` for coverage and known gaps
 
@@ -394,16 +402,32 @@ and accessibility assumptions must be disclosed; they are not surveyed data.
 is interpreted as demand endpoints and recomputed; direct simulator fixed-route
 APIs are unchanged. See the routing README for matching dataset commands.
 
-Environment time remains fixed; --pedestrian-dt advances walking and signal waiting.
+Environment time stays fixed with --time and follows the clock with --time-range;
+--pedestrian-dt advances walking and signal waiting.
 Signal waits execute at controlled departures; see the model guides for current
 movement and control behavior.
 
 ## Current-condition verification
 
+The bundled configuration and CLI now default to `minimum_exposure`. This
+minimizes total walking-plus-waiting exposure under a fixed departure-time
+budget, default 2.5x fastest initial trip (`--max-travel-ratio` overrides).
+Exact Pareto-label search is used by routing and an independent constrained
+reference by verification. Replanning consumes the original budget, including
+elapsed walking/waiting and any committed edge; the ratio never resets. An
+infeasible budget selects fastest remaining travel and is reported as failed.
+Heat flags remain separate information. `shortest_distance` is independently
+checked against distance. The next paragraphs describe the optional legacy
+`safe_first` requirements rather than the new default.
+
+Regenerate with `python tools/compare_misting.py --mode routes --dt 20`, then
+`python tools/plot_route_differences.py`. The previous safety-first artifacts
+are archived in `docs/animations/safety_first`. Identical routes are labeled.
+
 Verification is registered after Pedestrian and audits current upstream evidence.
 If any available safe route exists, selection
-must be safe. Otherwise it must minimize maximum heat exposure rate, then
-time-weighted cumulative exposure, then travel time, with no hard heat ceiling.
+must be safe. Otherwise it must minimize time-weighted cumulative exposure,
+then maximum heat exposure rate, then travel time, with no hard heat ceiling.
 The 2.5x arrival bound is independent and never filters route candidates.
 
 The verifier audits pre-movement routes and post-movement remaining routes,
@@ -412,8 +436,12 @@ resolved destination entrances and shares a committed current-edge prefix across
 comparisons. Efficient Dijkstra passes replace exhaustive simple-path search.
 Environment and Heat Exposure expose real same-round diagnostic evidence.
 Misting physics and signal/movement accounting are audited. Read the verifier
-README for input contracts, result codes, scope, and commands. Routing uses a
-comfort-weighted cost and can fail the separately audited route policy.
+README for input contracts, result codes, scope, and commands. Routing applies
+the same policy itself (`models/routing/policy.py`): safe walkways only when a
+safe route exists (preference picks among them), otherwise the least-exposure
+coolest fallback, within the 2.5x bound where possible. It replans each walking
+pedestrian's remaining route every round. A post-movement miss that has not
+been walked yet is reported as REPLAN_REQUIRED and enforced next round.
 
 ## Persistent signal countdowns
 
@@ -422,8 +450,10 @@ its anchor on a controlled edge. Countdown fields in agent.py persist across
 rounds, and same-timestep time left after release is used for walking.
 WAITING without a countdown still means an externally paused agent. Walking
 time keeps its original meaning; waiting is separate, with derived elapsed
-time exposed in snapshots. Never reconstruct or reroute an agent after its
-wait begins. Routing cost/estimates currently exclude signal delay.
+time exposed in snapshots. Never reconstruct an agent. Rerouting uses
+`PedestrianSimulator.replace_remaining_route`, which keeps a committed current
+edge (partly walked or with a sampled signal wait) and its countdown. Routing's
+policy counts signal waits in travel time and exposure.
 
 See models/pedestrian/README.md for explicit assumptions and run
 models/routing/example_signal_trips.json to exercise a real-map signal. Extend
